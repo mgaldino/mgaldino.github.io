@@ -17,6 +17,7 @@ description: Atividades do Laboratório CSEX e tutoria no PET Ciências Sociais.
 <section class="section-block" aria-labelledby="csex-mission">
   <h2 id="csex-mission">Missão</h2>
   <p>O Laboratório CSEX desenvolve pesquisa colaborativa em ciência política, com foco em accountability, análise causal e produção de evidências úteis para políticas públicas. O laboratório apoia desenho de pesquisa, implementação empírica e fluxos de trabalho científicos abertos.</p>
+  <p><a href="{{ '/ensino/' | relative_url }}#poliarquia">Conheça Poliarquia</a></p>
 </section>
 
 <section aria-labelledby="csex-agenda">

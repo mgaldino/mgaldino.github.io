@@ -62,7 +62,7 @@ description: Disciplinas ministradas por Manoel Galdino no Departamento de Ciên
 
 <section class="section-block" aria-labelledby="material">
   <h2 id="material">Material Didático</h2>
-  <p>Manuscritos de livros-texto de acesso aberto, em português.</p>
+  <p>Manuscritos de livros-texto e jogos de acesso aberto, em português.</p>
 
   <div class="paper-list">
     <article class="paper-card">
@@ -73,6 +73,14 @@ description: Disciplinas ministradas por Manoel Galdino no Departamento de Ciên
     <article class="paper-card">
       <h3><a href="https://mgaldino.github.io/Teoria-dos-Jogos/">Introdução à Teoria dos Jogos</a></h3>
       <p class="paper-meta">Livro-texto em andamento.</p>
+    </article>
+
+    <article class="paper-card" id="poliarquia" aria-labelledby="poliarquia-title">
+      <h3 id="poliarquia-title">Poliarquia</h3>
+      <p class="paper-meta">Este é um jogo em que você começa disputando uma eleição numa associação de bairro e faz carreira política para outros cargos. Escolha sua plataforma, arrecade fundos de campanha e vença eleições para alcançar novos cargos</p>
+      <div class="actions-row">
+        <a class="btn btn-solid" href="https://poliarquia-csex.pages.dev/">Jogar no navegador</a>
+      </div>
     </article>
   </div>
 </section>

@@ -23,6 +23,7 @@ description: Bio, agenda de pesquisa, Laboratório CSEX e atividades no PET Ciê
     <p>Meu projeto central desenvolve a primeira medida sistemática de adesão estatal à Ordem Liberal Internacional, preenchendo uma lacuna empírica fundamental nos debates atuais sobre se enfrentamos uma crise genuína ou uma reorganização estrutural do sistema internacional.</p>
     <p>Também construo ferramentas metodológicas quando as existentes não bastam — de posterior predictive checks para Bayesian process tracing a fórmulas analíticas para viés de colisão — e estudo como mecanismos de accountability podem melhorar a entrega de serviços públicos, com base em anos de experiência à frente da Transparência Brasil.</p>
     <p>Além das atividades de pesquisa, coordeno o <a href="{{ '/csex/' | relative_url }}">Laboratório CSEX</a> e atuo como <strong>{{ site.pet.role }}</strong> no <strong>{{ site.pet.name }}</strong>.</p>
+    <p><a href="{{ '/ensino/' | relative_url }}#poliarquia">Conheça Poliarquia</a></p>
   </article>
 
   <aside class="profile-card" aria-labelledby="profile-and-links">
