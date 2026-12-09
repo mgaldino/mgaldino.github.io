@@ -122,8 +122,13 @@ function renderMap() {
 
 let hoveredTopic = null;
 let focusedTopic = null;
+let tappedTopic = null;
+let mapPointerType = "";
 let displayedConnections = [];
-const mapDefaultNote = mapNote.textContent;
+const mapDefaultNote = window.matchMedia("(pointer: coarse)").matches
+  ? "Toque para destacar. Toque de novo para abrir."
+  : mapNote.textContent;
+mapNote.textContent = mapDefaultNote;
 
 function topicSummary(codes) {
   if (codes.size > 4) return `${codes.size} tópicos`;
@@ -197,7 +202,7 @@ function drawConnections() {
 }
 
 function showConnections() {
-  const active = focusedTopic ?? hoveredTopic;
+  const active = tappedTopic ?? focusedTopic ?? hoveredTopic;
   const previous = active ? courseConnectionPaths(active, false, topicConnections) : [];
   const following = active ? courseConnectionPaths(active, true, topicConnections) : [];
   displayedConnections = [
@@ -224,7 +229,8 @@ function showConnections() {
     mapNote.innerHTML = `
       <strong>${active}</strong>
       ${previousCodes.size ? `<span class="map-note-incoming">Retoma ${topicSummary(previousCodes)}</span>` : ""}
-      ${followingCodes.size ? `<span class="map-note-outgoing">Usado em ${topicSummary(followingCodes)}</span>` : ""}`;
+      ${followingCodes.size ? `<span class="map-note-outgoing">Usado em ${topicSummary(followingCodes)}</span>` : ""}
+      ${tappedTopic === active ? "<span>Toque de novo para abrir.</span>" : ""}`;
   }
   drawConnections();
 }
@@ -232,11 +238,39 @@ function showConnections() {
 renderMap();
 for (const element of mapGrid.querySelectorAll(".map-topic")) {
   const code = element.dataset.topic;
-  element.addEventListener("mouseenter", () => { hoveredTopic = code; showConnections(); });
-  element.addEventListener("mouseleave", () => { hoveredTopic = null; showConnections(); });
-  element.addEventListener("focus", () => { focusedTopic = code; showConnections(); });
+  element.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch") return;
+    tappedTopic = null;
+    hoveredTopic = code;
+    showConnections();
+  });
+  element.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "touch") return;
+    hoveredTopic = null;
+    showConnections();
+  });
+  element.addEventListener("focus", () => {
+    if (mapPointerType === "touch") return;
+    if (tappedTopic !== code) tappedTopic = null;
+    focusedTopic = code;
+    showConnections();
+  });
   element.addEventListener("blur", () => { focusedTopic = null; showConnections(); });
 }
+mapGrid.addEventListener("pointerdown", (event) => { mapPointerType = event.pointerType; });
+mapGrid.addEventListener("pointercancel", () => { mapPointerType = ""; });
+mapGrid.addEventListener("click", (event) => {
+  // Some browsers deliver a MouseEvent click after a touch pointerdown.
+  const touch = event.pointerType === "touch" || (event.detail > 0 && mapPointerType === "touch");
+  mapPointerType = "";
+  if (!touch || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+
+  const code = event.target.closest(".map-topic")?.dataset.topic ?? null;
+  if (code === tappedTopic) return;
+  if (code) event.preventDefault();
+  tappedTopic = code;
+  showConnections();
+});
 if ("ResizeObserver" in window) new ResizeObserver(drawConnections).observe(map);
 
 function breadcrumb(label, intermediate = "") {
@@ -676,6 +710,12 @@ function renderRoute(navigate = false) {
   const topic = route.startsWith("topico-") ? topicsByCode.get(route.slice(7).toUpperCase()) : null;
   const practiceRoute = match?.[1] === "exercicio" || ["pratica", "diagnostico", "bayes", "laboratorio"].includes(route);
   const isHome = !match && !topic && !practiceRoute && route !== "avaliacao";
+  if (!isHome && tappedTopic !== null) {
+    tappedTopic = null;
+    focusedTopic = null;
+    hoveredTopic = null;
+    showConnections();
+  }
   home.hidden = !isHome;
   page.hidden = isHome;
   const section = route === "avaliacao" ? "avaliacao" : practiceRoute ? "pratica" : "percurso";
