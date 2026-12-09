@@ -864,6 +864,262 @@ const CURSO = {
         "atividade": "Para revisar antes da prova, volte ao jogo dos números. Se a soma for no máximo 10, cada jogadora fica com o número que escolheu. Acima de 10, ambas recebem zero. Justifique por que (4, 6) é Nash e encontre um desvio lucrativo em (3, 6).",
         "resposta": "Em (4, 6), aumentar o número faz a soma ultrapassar 10 e reduzir diminui o próprio pagamento. Em (3, 6), a primeira jogadora ganha ao mudar de 3 para 4. Essa mudança mantém a soma dentro do limite."
       }
+    ],
+    "topicos": [
+      {
+        "topico": "topico-1a",
+        "trechos": [
+          {
+            "titulo": "§1.2 · Dilema da ação coletiva",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/introdu%C3%A7%C3%A3o.html#dilema-da-a%C3%A7%C3%A3o-coletiva"
+          }
+        ],
+        "orientacao": "No dilema da ação coletiva, compare o ganho de todos quando o grupo coopera com o incentivo de uma pessoa a não contribuir, mantendo fixas as escolhas dos demais."
+      },
+      {
+        "topico": "topico-1b",
+        "trechos": [
+          {
+            "titulo": "§4.3 · Jogos na forma normal ou estratégica",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-na-forma-normal.html#jogos-na-forma-normal-ou-estrat%C3%A9gica"
+          }
+        ],
+        "orientacao": "Na matriz do Dilema do Prisioneiro, identifique quem joga, quais estratégias estão disponíveis e como ler os dois pagamentos em uma mesma célula."
+      },
+      {
+        "topico": "topico-2a",
+        "trechos": [
+          {
+            "titulo": "§2.1 · Tomada de decisão",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/racionalidade-e-rela%C3%A7%C3%B5es-de-prefer%C3%AAncia.html#tomada-de-decis%C3%A3o"
+          },
+          {
+            "titulo": "§2.5 · Funções de payoff e o exemplo dos sucos",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/racionalidade-e-rela%C3%A7%C3%B5es-de-prefer%C3%AAncia.html#fun%C3%A7%C3%B5es-de-payoff"
+          },
+          {
+            "titulo": "§2.6 · Utilidade ordinal",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/racionalidade-e-rela%C3%A7%C3%B5es-de-prefer%C3%AAncia.html#utilidade-ordinal"
+          }
+        ],
+        "orientacao": "Separe a ação escolhida do resultado que ela produz. No exemplo dos sucos, ordene as opções pelo lucro e verifique por que somar 10 a todos os valores preserva a preferência e a escolha."
+      },
+      {
+        "topico": "topico-2b",
+        "trechos": [
+          {
+            "titulo": "§1.3 · Happy hour",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/introdu%C3%A7%C3%A3o.html#happy-hour"
+          },
+          {
+            "titulo": "Exercício 4.1 · Representar a divisão da conta",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-na-forma-normal.html#exr:unnamed-chunk-21"
+          }
+        ],
+        "orientacao": "Passe do relato da conta dividida à matriz. Trate uma pessoa e o restante do grupo como os dois jogadores e use o rateio para preencher os pagamentos."
+      },
+      {
+        "topico": "topico-4a",
+        "trechos": [
+          {
+            "titulo": "§5.3 · Estratégia dominante",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/solucao-de-um-jogo.html#estrat%C3%A9gia-dominante"
+          }
+        ],
+        "orientacao": "Na primeira matriz, compare Alto e Baixo para o jogador 1 mantendo fixa cada coluna. Confira se a mesma linha dá um pagamento estritamente maior nas duas comparações."
+      },
+      {
+        "topico": "topico-4b",
+        "trechos": [
+          {
+            "titulo": "§5.5 · Eliminação iterativa",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/solucao-de-um-jogo.html#elimina%C3%A7%C3%A3o-iterativa-de-estrat%C3%A9gias-estritamente-dominadas-iesds-em-ingl%C3%AAs-eieed-em-pt"
+          },
+          {
+            "titulo": "§5.6 · Racionalizabilidade",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/solucao-de-um-jogo.html#racionaliza%C3%A7%C3%A3o-rationalizability-ou-racionalizabilidade-de-estrat%C3%A9gias"
+          }
+        ],
+        "orientacao": "Na primeira leitura, acompanhe como cada exclusão muda a matriz restante. Na segunda, procure quais ações ainda podem ser melhores respostas a crenças sobre o que os demais jogadores farão."
+      },
+      {
+        "topico": "topico-5a",
+        "trechos": [
+          {
+            "titulo": "§6.2 · Melhor resposta",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash.html#melhor-resposta"
+          },
+          {
+            "titulo": "§6.3 · Equilíbrio de Nash",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash.html#equil%C3%ADbrio-de-nash-1"
+          }
+        ],
+        "orientacao": "Compare cada ação com as alternativas mantendo fixa a estratégia do outro jogador. Na matriz com Alto, Médio e Baixo, procure as células em que os dois jogadores fazem sua melhor escolha."
+      },
+      {
+        "topico": "topico-5b",
+        "trechos": [
+          {
+            "titulo": "§6.1 · P-beauty contest",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash.html#p-beauty-contest"
+          }
+        ],
+        "orientacao": "Se a média dos palpites for 40, encontre o alvo pela regra do livro. Em seguida, explique por que sua previsão sobre os números dos demais importa para a escolha do seu palpite."
+      },
+      {
+        "topico": "topico-5c",
+        "trechos": [
+          {
+            "titulo": "§6.6 · Competição eleitoral com dois partidos",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash.html#aplica%C3%A7%C3%A3o---competi%C3%A7%C3%A3o-eleitoral-sem-incerteza"
+          },
+          {
+            "titulo": "§6.10 · Competição multipartidária",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash.html#competi%C3%A7%C3%A3o-multipartid%C3%A1ria"
+          }
+        ],
+        "orientacao": "Com dois partidos, localize o eleitor indiferente e examine o ganho de mudar de plataforma. Compare com o caso de três partidos já na disputa, mantendo fixa a participação de todos."
+      },
+      {
+        "topico": "topico-6a",
+        "trechos": [
+          {
+            "titulo": "§3.4 · Utilidade esperada",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/incerteza-risco-e-utilidade-esperada.html#utilidade-esperada"
+          },
+          {
+            "titulo": "§7.1 · Pedra, papel e tesoura",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash-em-estrat%C3%A9gias-mistas.html#pedra-papel-tesoura"
+          }
+        ],
+        "orientacao": "Use a matriz para calcular o retorno esperado de Pedra contra um adversário que escolhe Pedra, Papel e Tesoura com probabilidades de 1/2, 1/3 e 1/6, nessa ordem."
+      },
+      {
+        "topico": "topico-6b",
+        "trechos": [
+          {
+            "titulo": "Exercício 7.4 · Ações usadas no equilíbrio misto",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash-em-estrat%C3%A9gias-mistas.html#exr:unnamed-chunk-65"
+          }
+        ],
+        "orientacao": "No exercício 7.4, teste os dois conjuntos de ações propostas para a mistura. Confira a indiferença entre as ações usadas e verifique se uma ação deixada de fora rende mais."
+      },
+      {
+        "topico": "topico-8a",
+        "trechos": [
+          {
+            "titulo": "§8.2.1 · Definição de árvore de um jogo",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-din%C3%A2micos.html#defini%C3%A7%C3%A3o-de-%C3%A1rvore-de-um-jogo"
+          },
+          {
+            "titulo": "Figura 8.1 · Bach e Stravinski",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-din%C3%A2micos.html#fig:bach-strav"
+          }
+        ],
+        "orientacao": "Use a definição de árvore e marque na Figura 8.1 a raiz, quem decide em cada nó, as ações nos ramos e a ordem dos pagamentos nas folhas."
+      },
+      {
+        "topico": "topico-8b",
+        "trechos": [
+          {
+            "titulo": "Figura 8.1 · Bach e Stravinski",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-din%C3%A2micos.html#fig:bach-strav"
+          }
+        ],
+        "orientacao": "Faça o primeiro passo da indução na Figura 8.1. No ramo em que Serena escolhe Bach, compare os dois pagamentos de Nina e anote o resultado que Serena deve antecipar nesse ramo."
+      },
+      {
+        "topico": "topico-9a",
+        "trechos": [
+          {
+            "titulo": "§8.3 · Jogo da confiança",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-din%C3%A2micos.html#jogo-da-confian%C3%A7a"
+          }
+        ],
+        "orientacao": "Resolva a árvore inteira do jogo da confiança. Comece pela decisão de cooperar ou não após a confiança e volte à raiz para calcular a escolha e o pagamento do primeiro jogador."
+      },
+      {
+        "topico": "topico-9b",
+        "trechos": [
+          {
+            "titulo": "§8.9 · Equilíbrio de Nash e caminhos de jogada",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-din%C3%A2micos.html#equil%C3%ADbrio-de-nash-e-caminhos-de-jogada"
+          },
+          {
+            "titulo": "§9.2 · Racionalidade sequencial e indução reversa",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/credibilidade-e-racionalidade-sequencial.html#racionalidade-sequencial-e-indu%C3%A7%C3%A3o-reversa"
+          }
+        ],
+        "orientacao": "Compare os planos BB e BS de Nina no jogo de Bach e Stravinski. Se Serena escolhesse Stravinski, qual plano continuaria a recomendar a melhor resposta de Nina naquele nó?"
+      },
+      {
+        "topico": "topico-11a",
+        "trechos": [
+          {
+            "titulo": "§10.3 · Barganha em dois períodos",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#per%C3%ADodos"
+          },
+          {
+            "titulo": "§10.6.1 · Valor de continuação em Rubinstein",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#valor-de-continua%C3%A7%C3%A3o"
+          }
+        ],
+        "orientacao": "Depois de uma rejeição, identifique quem faz a contraproposta. No caso de ofertas alternadas sem prazo final, use o item 2 da prova de existência para calcular o valor hoje de poder propor na próxima rodada."
+      },
+      {
+        "topico": "topico-11b",
+        "trechos": [
+          {
+            "titulo": "§10.2 · Jogo do ultimato",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#jogo-do-ultimato"
+          }
+        ],
+        "orientacao": "Na divisão do bolo, identifique o que Martín recebe se rejeitar e use esse valor para calcular a menor oferta de Serena quando Martín aceita na indiferença."
+      },
+      {
+        "topico": "topico-12a",
+        "trechos": [
+          {
+            "titulo": "§10.8 · Ultimato legislativo",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#ultimato-legislativo"
+          },
+          {
+            "titulo": "§10.8.2 · Equilíbrio no ultimato legislativo",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#equil%C3%ADbrio-no-ultimato-legislativo"
+          }
+        ],
+        "orientacao": "No ultimato legislativo, identifique o proponente, conte os votos necessários além do dele e veja como o custo de cada apoio orienta a composição da coalizão."
+      },
+      {
+        "topico": "topico-12b",
+        "trechos": [
+          {
+            "titulo": "§10.9 · Modelo de dois períodos",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#modelo-de-dois-per%C3%ADodos"
+          }
+        ],
+        "orientacao": "Comece pela última rodada. Calcule quanto cada legislador espera receber com o novo sorteio, traga esse valor para o presente e compare com a parcela oferecida hoje."
+      },
+      {
+        "topico": "topico-13a",
+        "trechos": [
+          {
+            "titulo": "§11.4 · Jogo da coordenação bayesiano",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-bayesianos.html#jogo-da-coordena%C3%A7%C3%A3o-bayesiano"
+          }
+        ],
+        "orientacao": "No jogo dos concertos, identifique qual jogadora sabe qual matriz se aplica e qual precisa formar uma crença sobre o tipo da outra antes de decidir."
+      },
+      {
+        "topico": "topico-13b",
+        "trechos": [
+          {
+            "titulo": "§11.3 · Incumbente democrata ou golpista",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-bayesianos.html#jogo-bayesiano-incumbente-democrata-ou-golpista"
+          }
+        ],
+        "orientacao": "Use as duas matrizes para escrever uma estratégia completa do incumbente. Especifique o que faria se fosse do tipo democrata e o que faria se fosse do tipo golpista."
+      }
     ]
   }
 };

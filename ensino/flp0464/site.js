@@ -14,8 +14,8 @@ const labels = {
     tapHint: 'Toque para destacar. Toque de novo para abrir.', tapAgain: 'Toque de novo para abrir.',
     openHint: 'Selecione um cartão para abrir o roteiro.',
     preparation: 'O que este conteúdo retoma', usedBy: 'Usos posteriores', topics: 'Tópicos da aula',
-    previous: 'Voltar ao mapa', backToBook: 'Voltar às leituras', lessonBook: 'Livro da aula',
-    lessonInMap: 'Ver aula no percurso', checkAnswer: 'Conferir resposta',
+    previous: 'Voltar ao mapa', backToBook: 'Voltar às leituras', lessonBook: 'Atividade da aula',
+    lessonInMap: 'Ver aula no percurso', checkAnswer: 'Conferir resposta', topicReadings: 'Trechos por tópico',
     takes: 'Retoma', usedIn: 'Usado em', connection: 'vínculo', connections: 'vínculos',
     solution: 'Ver solução', resource: 'Abrir material', light: 'Ativar tema claro', dark: 'Ativar tema escuro',
   },
@@ -29,8 +29,8 @@ const labels = {
     tapHint: 'Tap to highlight. Tap again to open.', tapAgain: 'Tap again to open.',
     openHint: 'Select a card to open the lesson.',
     preparation: 'Builds on', usedBy: 'Used later', topics: 'Lesson topics',
-    previous: 'Back to the map', backToBook: 'Back to the readings', lessonBook: 'Lesson reading',
-    lessonInMap: 'View lesson on the map', checkAnswer: 'Check your answer',
+    previous: 'Back to the map', backToBook: 'Back to the readings', lessonBook: 'Lesson activity',
+    lessonInMap: 'View lesson on the map', checkAnswer: 'Check your answer', topicReadings: 'Readings by topic',
     takes: 'Builds on', usedIn: 'Used in', connection: 'connection', connections: 'connections',
     solution: 'See solution', resource: 'Open resource', light: 'Switch to light theme', dark: 'Switch to dark theme',
   },
@@ -48,6 +48,7 @@ for (const lesson of lessons.values()) {
 }
 const book = CURSO.livro;
 const bookActivities = new Map((book?.aulas ?? []).map(activity => [activity.aula, activity]));
+const bookTopics = new Map((book?.topicos ?? []).map(reading => [reading.topico, reading]));
 const practice = CURSO.pratica ?? [];
 const practiceForLesson = new Map();
 practice.forEach((activity, index) => {
@@ -99,8 +100,12 @@ function relationsBlock(title, relations) {
   </section>`;
 }
 
+function bookReadingLinks(readings) {
+  return `<ul class="relation-list book-links">${readings.map(reading => `<li>${externalLink(reading, reading.titulo)}</li>`).join('')}</ul>`;
+}
+
 function bookActivity(activity) {
-  return `<ul class="relation-list book-links">${activity.trechos.map(trecho => `<li>${externalLink(trecho, trecho.titulo)}</li>`).join('')}</ul>
+  return `${bookReadingLinks(activity.trechos)}
     <p class="book-prompt">${html(activity.atividade)}</p>
     <details class="book-answer">
       <summary>${text.checkAnswer}</summary>
@@ -113,6 +118,7 @@ function renderLesson(node) {
   const day = (parent ?? node).data;
   const context = [node.rotulo, day && dateFormat.format(calendarDate(day))].filter(Boolean);
   const activity = bookActivities.get((parent ?? node).id);
+  const reading = bookTopics.get(node.id);
   byId('detail').innerHTML = `
     <nav class="detail-nav" aria-label="${text.sections}">
       <a href="#lanes">← ${text.previous}</a>
@@ -127,10 +133,17 @@ function renderLesson(node) {
       <h2>${text.topics}</h2><ul class="relation-list">${node.topicos.map(topic => `<li>${nodeLink(topic.id)} ${badge(topic)}</li>`).join('')}</ul>
     </section>` : ''}
     ${activity && !parent ? `<section class="detail-group book-exercise"><h2>${text.book}</h2>${bookActivity(activity)}</section>` : ''}
+    ${reading ? `<section class="detail-group book-exercise" aria-labelledby="topic-book-title">
+      <h2 id="topic-book-title">${text.book}</h2>
+      ${bookReadingLinks(reading.trechos)}
+      <p class="book-prompt">${html(reading.orientacao)}</p>
+    </section>` : ''}
     ${relationsBlock(text.preparation, node.depende_de ?? [])}
     ${relationsBlock(text.usedBy, successors.get(node.id))}
-    ${activity && parent ? `<a class="text-link" href="${bookHref(parent.id)}">${text.lessonBook}</a>` : ''}
-    ${practiceForLesson.has((parent ?? node).id) ? `<a class="text-link" href="#pratica/${(parent ?? node).id}">${text.practice} · Poliarquia</a>` : ''}`;
+    <div class="detail-actions">
+      ${activity && parent ? `<a class="text-link" href="${bookHref(parent.id)}">${text.lessonBook}</a>` : ''}
+      ${practiceForLesson.has((parent ?? node).id) ? `<a class="text-link" href="#pratica/${(parent ?? node).id}">${text.practice} · Poliarquia</a>` : ''}
+    </div>`;
 }
 
 function renderCalendar() {
@@ -147,16 +160,30 @@ function renderCalendar() {
   }).join('');
 }
 
+function bookTopicIndex(lesson) {
+  const mappedTopics = (lesson.topicos ?? []).filter(topic => bookTopics.has(topic.id));
+  if (!mappedTopics.length) return '';
+  return `<details class="book-answer book-topic-readings">
+    <summary>${text.topicReadings}</summary>
+    <ul class="relation-list">${mappedTopics.map(topic => `<li class="book-topic-entry">
+      ${nodeLink(topic.id)}
+      ${bookReadingLinks(bookTopics.get(topic.id).trechos)}
+    </li>`).join('')}</ul>
+  </details>`;
+}
+
 function renderBook(id) {
   const content = byId('book-content');
   if (id) {
+    const lesson = lessons.get(id);
     content.innerHTML = `<nav class="detail-nav" aria-label="${text.book}">
         <a href="#leituras">← ${text.backToBook}</a>
         <a href="${nodeHref(id)}">${text.lessonInMap}</a>
       </nav>
       <article class="book-exercise">
-        <h3 id="book-lesson-title" tabindex="-1">${html(nodeName(lessons.get(id)))}</h3>
+        <h3 id="book-lesson-title" tabindex="-1">${html(nodeName(lesson))}</h3>
         ${bookActivity(bookActivities.get(id))}
+        ${bookTopicIndex(lesson)}
       </article>`;
     return byId('book-lesson-title');
   }
