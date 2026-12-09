@@ -150,9 +150,11 @@ function drawConnections() {
   ));
   const gap = Number.parseFloat(getComputedStyle(mapGrid).columnGap);
   const railY = mapGrid.querySelector(".map-lesson-group").getBoundingClientRect().top - bounds.top - 4;
-  ctx.strokeStyle = getComputedStyle(map).getPropertyValue("--accent").trim();
+  const mapStyle = getComputedStyle(map);
+  const incomingColor = mapStyle.getPropertyValue("--map-incoming").trim();
+  const outgoingColor = mapStyle.getPropertyValue("--map-outgoing").trim();
   ctx.lineJoin = "round";
-  for (const { from, to, direct } of displayedConnections) {
+  for (const { from, to, forward, direct } of displayedConnections) {
     const source = positions.get(from);
     const target = positions.get(to);
     const sourceY = source.top + source.height / 2 - bounds.top;
@@ -163,8 +165,9 @@ function drawConnections() {
     const sameColumn = columnsApart === 0;
     const sourceX = source.right - bounds.left;
     const targetX = (sameColumn ? target.right : target.left) - bounds.left;
-    ctx.lineWidth = direct ? 1.8 : 1.4;
-    ctx.globalAlpha = direct ? 1 : .55;
+    ctx.strokeStyle = forward ? outgoingColor : incomingColor;
+    ctx.lineWidth = direct ? 1.5 : 1.1;
+    ctx.globalAlpha = direct ? 1 : .72;
     ctx.beginPath();
     const adjacent = fromLesson === toLesson && to.at(-1).charCodeAt(0) === from.at(-1).charCodeAt(0) + 1;
     if (adjacent) {
@@ -220,9 +223,8 @@ function showConnections() {
   } else {
     mapNote.innerHTML = `
       <strong>${active}</strong>
-      ${previousCodes.size ? `<span>Retoma ${topicSummary(previousCodes)}</span>` : ""}
-      ${followingCodes.size ? `<span>Usado em ${topicSummary(followingCodes)}</span>` : ""}
-      ${indirectCodes.size ? '<span class="map-key-hint">Traços claros passam por outro tópico</span>' : ""}`;
+      ${previousCodes.size ? `<span class="map-note-incoming">Retoma ${topicSummary(previousCodes)}</span>` : ""}
+      ${followingCodes.size ? `<span class="map-note-outgoing">Usado em ${topicSummary(followingCodes)}</span>` : ""}`;
   }
   drawConnections();
 }
