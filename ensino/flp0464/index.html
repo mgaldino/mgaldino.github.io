@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Teoria dos Jogos para Cientistas Sociais · FLP0464</title>
-  <meta name="description" content="Mapa das aulas, programa e atividades com o jogo Poliarquia na FLP0464, disciplina de graduação em Ciências Sociais na USP.">
+  <meta name="description" content="Mapa das aulas, leituras, exercícios do livro e atividades com Poliarquia na FLP0464, disciplina de graduação em Ciências Sociais na USP.">
   <link rel="icon" href="icone.png?v=dbb72db57b45" type="image/png">
-  <link rel="stylesheet" href="site.css?v=b631f728335b">
-  <script src="curso.js?v=bc10f029ef7a" defer></script>
-  <script src="site.js?v=2ab2d900e9f6" defer></script>
+  <link rel="stylesheet" href="site.css?v=acfe62c6b140">
+  <script src="curso.js?v=a35a97280726" defer></script>
+  <script src="site.js?v=4815f027e246" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo" data-label="skip">Ir para o conteúdo</a>
@@ -21,9 +21,9 @@
       </a>
       <nav class="site-nav" aria-label="Seções do curso" data-aria="sections">
         <a href="#mapa" data-view="mapa" data-label="map">Percurso</a>
+        <a href="#leituras" data-view="leituras" data-label="book" hidden>Livro</a>
         <a href="#pratica" data-view="pratica" data-label="practice" hidden>Prática</a>
-        <a href="#programa" data-view="programa" data-label="program">Programa</a>
-        <a href="#leituras" data-view="leituras" data-label="readings" hidden>Leituras</a>
+        <a href="#cronograma" data-view="cronograma" data-label="schedule">Cronograma</a>
       </nav>
       <button id="theme-button" class="theme-button" type="button" aria-label="Ativar tema escuro">
         <span class="theme-icon" aria-hidden="true"></span>
@@ -71,15 +71,9 @@
 
     <article id="detail" class="shell inspector" aria-labelledby="lesson-title" hidden></article>
 
-    <section class="workspace shell" id="view-programa" aria-labelledby="heading-programa" hidden>
-      <h2 id="heading-programa" class="view-title" tabindex="-1" data-label="program">Programa</h2>
-      <div class="program-layout">
-        <div id="program-content"></div>
-        <section id="agenda" class="agenda" aria-labelledby="agenda-title">
-          <h3 id="agenda-title" data-label="schedule">Cronograma</h3>
-          <ol id="agenda-list"></ol>
-        </section>
-      </div>
+    <section class="workspace shell agenda" id="view-cronograma" aria-labelledby="heading-cronograma" hidden>
+      <h2 id="heading-cronograma" class="view-title" tabindex="-1" data-label="schedule">Cronograma</h2>
+      <ol id="agenda-list"></ol>
     </section>
 
     <section class="workspace shell" id="view-pratica" aria-labelledby="heading-pratica" hidden>
@@ -92,8 +86,8 @@
     </section>
 
     <section class="workspace shell" id="view-leituras" aria-labelledby="heading-leituras" hidden>
-      <h2 id="heading-leituras" class="view-title" tabindex="-1" data-label="readings">Leituras</h2>
-      <div id="reading-list"></div>
+      <h2 id="heading-leituras" class="view-title" tabindex="-1" data-label="book">Livro</h2>
+      <div id="book-content"></div>
     </section>
   </main>
   <footer class="footer">

@@ -6,7 +6,6 @@ const CURSO = {
     "periodo": "1º semestre de 2027",
     "situacao": "Agenda preliminar",
     "idioma": "pt-BR",
-    "fonte_principal": "programa",
     "resumo": "Uma introdução crítica à teoria dos jogos com aplicações em ciência política e relações internacionais. O curso ensina a analisar decisões estratégicas, refazer os passos de um modelo e usar o mesmo raciocínio em novos problemas.",
     "nome_curto": "Teoria dos Jogos",
     "horario": "16 encontros às quintas · Pausas em 25/03 e 27/05",
@@ -19,36 +18,18 @@ const CURSO = {
       "data": "2027-03-04",
       "titulo": "Apresentação do curso e dinâmica das aulas",
       "resumo": "O que é teoria dos jogos? Aplicações práticas. Jogos em forma normal: definições e exemplos simples.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 49–50"
-        }
-      ],
       "topicos": [
         {
           "id": "topico-1a",
           "rotulo": "1A",
           "titulo": "Interação estratégica",
-          "resumo": "Uma decisão é estratégica quando seu resultado depende também das escolhas de outras pessoas. A aula introduz essa ideia com exemplos.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 49–50"
-            }
-          ]
+          "resumo": "Uma decisão é estratégica quando seu resultado depende também das escolhas de outras pessoas. A aula introduz essa ideia com exemplos."
         },
         {
           "id": "topico-1b",
           "rotulo": "1B",
           "titulo": "Representação em forma normal",
-          "resumo": "A forma normal organiza quem joga, as estratégias à disposição de cada jogador e os resultados que cada combinação produz.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 49–50"
-            }
-          ]
+          "resumo": "A forma normal organiza quem joga, as estratégias à disposição de cada jogador e os resultados que cada combinação produz."
         }
       ]
     },
@@ -58,38 +39,17 @@ const CURSO = {
       "data": "2027-03-11",
       "titulo": "Preferências e racionalidade",
       "resumo": "Preferências, utilidade e funções de utilidade. Racionalidade dos agentes. Representação de jogos e análise de exemplos.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 53–56"
-        }
-      ],
       "secoes": [
         {
           "titulo": "Poliarquia · Associação de bairro",
           "itens": [
             "Disputar uma eleição e comparar o que conta como um bom resultado para os perfis carreirista e de convicção."
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 56"
-            },
-            {
-              "id": "poliarquia"
-            }
           ]
         },
         {
           "titulo": "Entrega",
           "itens": [
             "18 de março"
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 56"
-            }
           ]
         }
       ],
@@ -98,25 +58,13 @@ const CURSO = {
           "id": "topico-2a",
           "rotulo": "2A",
           "titulo": "Preferências, utilidade e escolha",
-          "resumo": "As preferências ordenam as alternativas e a utilidade representa essa ordem. No exercício da associação, os dois perfis avaliam o resultado da eleição de maneiras diferentes.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 53–56"
-            }
-          ]
+          "resumo": "As preferências ordenam as alternativas e a utilidade representa essa ordem. No exercício da associação, os dois perfis avaliam o resultado da eleição de maneiras diferentes."
         },
         {
           "id": "topico-2b",
           "rotulo": "2B",
           "titulo": "Representação e análise de jogos",
           "resumo": "Os exemplos da aula exercitam a passagem de uma situação estratégica para sua representação em um jogo.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 53–54"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-1b",
@@ -133,12 +81,6 @@ const CURSO = {
       "data": "2027-03-18",
       "titulo": "Incerteza e utilidade esperada",
       "resumo": "Definição e conceitos fundamentais.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 58–59"
-        }
-      ],
       "depende_de": [
         {
           "id": "topico-2a",
@@ -153,24 +95,12 @@ const CURSO = {
       "data": "2027-04-01",
       "titulo": "Jogos na forma normal",
       "resumo": "Estratégias estritamente dominadas, eliminação iterada de estratégias dominadas e racionalizabilidade.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 63–64"
-        }
-      ],
       "topicos": [
         {
           "id": "topico-4a",
           "rotulo": "4A",
           "titulo": "Estratégias estritamente dominadas",
           "resumo": "Compare duas estratégias de um jogador mantendo fixa a escolha dos outros. Uma estratégia é estritamente dominada se houver uma alternativa que renda mais contra qualquer escolha dos demais.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 63–64"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-1b",
@@ -184,12 +114,6 @@ const CURSO = {
           "rotulo": "4B",
           "titulo": "Eliminação iterada e racionalizabilidade",
           "resumo": "Elimine estratégias estritamente dominadas, reavalie as que restaram e relacione o procedimento à racionalizabilidade.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 63–64"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-4a",
@@ -206,24 +130,12 @@ const CURSO = {
       "data": "2027-04-08",
       "titulo": "Equilíbrio de Nash",
       "resumo": "Melhores respostas e equilíbrio de Nash em estratégias puras. Aplicações ao jogo P-beauty e ao modelo de competição eleitoral.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 66–69"
-        }
-      ],
       "topicos": [
         {
           "id": "topico-5a",
           "rotulo": "5A",
           "titulo": "Melhores respostas e Nash puro",
           "resumo": "Uma melhor resposta rende o maior pagamento possível dadas as escolhas dos outros jogadores. Em um equilíbrio de Nash, a estratégia de cada jogador é uma melhor resposta às estratégias dos demais.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 66–67"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-1b",
@@ -237,12 +149,6 @@ const CURSO = {
           "rotulo": "5B",
           "titulo": "Jogo P-beauty",
           "resumo": "Use o jogo P-beauty para analisar como uma escolha responde ao que se espera que os demais jogadores escolham.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 66–67"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-5a",
@@ -256,12 +162,6 @@ const CURSO = {
           "rotulo": "5C",
           "titulo": "Competição eleitoral",
           "resumo": "Use o modelo de competição eleitoral para avaliar as melhores respostas das chapas. No Conselho da Região em Poliarquia, pergunte como a entrada de uma terceira chapa afeta as escolhas das duas que já concorriam.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 66–67"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-5a",
@@ -276,27 +176,12 @@ const CURSO = {
           "titulo": "Poliarquia · Conselho da região",
           "itens": [
             "Prever o que acontece quando entra uma terceira chapa e usar melhores respostas para analisar como as duas chapas iniciais poderiam reagir."
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 69"
-            },
-            {
-              "id": "poliarquia"
-            }
           ]
         },
         {
           "titulo": "Entrega",
           "itens": [
             "15 de abril"
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 69"
-            }
           ]
         }
       ],
@@ -314,24 +199,12 @@ const CURSO = {
       "data": "2027-04-15",
       "titulo": "Equilíbrio de Nash em estratégias mistas",
       "resumo": "Probabilidades sobre estratégias puras, utilidade esperada e melhores respostas. No equilíbrio, cada jogador atribui probabilidade positiva apenas às estratégias puras que maximizam a sua utilidade esperada.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 71–72"
-        }
-      ],
       "topicos": [
         {
           "id": "topico-6a",
           "rotulo": "6A",
           "titulo": "Misturas e utilidade esperada",
           "resumo": "Uma estratégia mista atribui probabilidades às estratégias puras. Use essas probabilidades para calcular a utilidade esperada de responder a uma mistura.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 71–72"
-            }
-          ],
           "depende_de": [
             {
               "id": "aula-3",
@@ -345,12 +218,6 @@ const CURSO = {
           "rotulo": "6B",
           "titulo": "Nash em estratégias mistas",
           "resumo": "Dada a mistura dos demais, só as estratégias puras que maximizam a utilidade esperada podem receber probabilidade positiva no equilíbrio. Se mais de uma recebe probabilidade positiva, o jogador fica indiferente entre elas.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 71–72"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-6a",
@@ -379,12 +246,6 @@ const CURSO = {
       "data": "2027-04-22",
       "titulo": "Estratégias mistas",
       "resumo": "Continuação e aplicações. Calcular os equilíbrios em estratégias mistas e verificar como as misturas mudam quando mudam os pagamentos.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 74–77"
-        }
-      ],
       "depende_de": [
         {
           "id": "topico-6b",
@@ -397,27 +258,12 @@ const CURSO = {
           "titulo": "Poliarquia · Campanha a vereador",
           "itens": [
             "Usar os pagamentos esperados para calcular uma mistura de visitas e reavaliá-la quando muda a pesquisa."
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 77"
-            },
-            {
-              "id": "poliarquia"
-            }
           ]
         },
         {
           "titulo": "Entrega",
           "itens": [
             "29 de abril"
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 77"
-            }
           ]
         }
       ]
@@ -427,37 +273,19 @@ const CURSO = {
       "rotulo": "Aula 8",
       "data": "2027-04-29",
       "titulo": "Jogos na forma extensiva",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 79–80"
-        }
-      ],
       "resumo": "Representação em árvores de decisão e introdução à indução retroativa.",
       "topicos": [
         {
           "id": "topico-8a",
           "rotulo": "8A",
           "titulo": "Árvores de decisão",
-          "resumo": "Represente a ordem das decisões, as alternativas em cada nó e os resultados ao fim de cada ramo.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 79–80"
-            }
-          ]
+          "resumo": "Represente a ordem das decisões, as alternativas em cada nó e os resultados ao fim de cada ramo."
         },
         {
           "id": "topico-8b",
           "rotulo": "8B",
           "titulo": "Introdução à indução retroativa",
           "resumo": "Examine as escolhas nos últimos nós de uma árvore e use o que acontece ali para analisar as decisões anteriores.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 79–80"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-8a",
@@ -474,24 +302,12 @@ const CURSO = {
       "data": "2027-05-06",
       "titulo": "Jogos na forma extensiva",
       "resumo": "Árvores de decisão, indução reversa e racionalidade sequencial.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 83–84"
-        }
-      ],
       "topicos": [
         {
           "id": "topico-9a",
           "rotulo": "9A",
           "titulo": "Árvores e indução reversa",
           "resumo": "Retome a representação em árvore e examine as escolhas começando pelos nós finais.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 83–84"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-8b",
@@ -505,12 +321,6 @@ const CURSO = {
           "rotulo": "9B",
           "titulo": "Racionalidade sequencial",
           "resumo": "A racionalidade sequencial exige avaliar se a decisão faz sentido diante da história até aquele ponto do jogo.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 83–84"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-9a",
@@ -532,12 +342,6 @@ const CURSO = {
       "data": "2027-05-13",
       "titulo": "Equilíbrio perfeito de subjogo",
       "resumo": "Jogos sequenciais e aplicações.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 86–87"
-        }
-      ],
       "depende_de": [
         {
           "id": "topico-9b",
@@ -557,24 +361,12 @@ const CURSO = {
       "data": "2027-05-20",
       "titulo": "Modelos de barganha",
       "resumo": "Modelo de Rubinstein e jogo do ultimato.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 90–91"
-        }
-      ],
       "topicos": [
         {
           "id": "topico-11a",
           "rotulo": "11A",
           "titulo": "Modelo de Rubinstein",
           "resumo": "O modelo organiza a barganha como uma sequência de ofertas alternadas. As partes avaliam aceitar uma oferta considerando o que podem obter se negociarem depois.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 90–91"
-            }
-          ],
           "depende_de": [
             {
               "id": "aula-10",
@@ -588,12 +380,6 @@ const CURSO = {
           "rotulo": "11B",
           "titulo": "Jogo do ultimato",
           "resumo": "Uma parte propõe uma divisão. A outra decide se aceita a oferta ou se rejeita, provocando o desfecho previsto para o desacordo.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 90–91"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-9a",
@@ -615,31 +401,12 @@ const CURSO = {
       "data": "2027-06-03",
       "titulo": "Barganha legislativa",
       "resumo": "No modelo de Baron–Ferejohn, um legislador é reconhecido para propor uma divisão de recursos. Sob regra fechada, a proposta é votada por maioria sem emendas. Vamos estudar como se forma a coalizão vencedora e como o valor de continuar a negociação depois de uma rejeição afeta as ofertas e os votos.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 95–98"
-        },
-        {
-          "id": "baron-ferejohn"
-        }
-      ],
       "topicos": [
         {
           "id": "topico-12a",
           "rotulo": "12A",
           "titulo": "Propostas, maioria e coalizões",
           "resumo": "No modelo de Baron–Ferejohn com regra fechada, quem é reconhecido tem a iniciativa de propor uma divisão. A proposta precisa de maioria para ser aprovada. Compare as coalizões que dão esse apoio e o que cada uma deixa ao proponente.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 95–96"
-            },
-            {
-              "id": "baron-ferejohn",
-              "trecho": "regra fechada e decisão de continuar a negociação"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-4a",
@@ -658,16 +425,6 @@ const CURSO = {
           "rotulo": "12B",
           "titulo": "Rejeição e valor de continuação",
           "resumo": "Avalie a proposta atual em relação ao valor esperado de negociar outra rodada. Em Poliarquia, use essa comparação para explicar o que muda se a primeira proposta de coalizão na Câmara é rejeitada.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 95–96"
-            },
-            {
-              "id": "baron-ferejohn",
-              "trecho": "regra fechada e decisão de continuar a negociação"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-12a",
@@ -692,27 +449,12 @@ const CURSO = {
           "titulo": "Poliarquia · Câmara",
           "itens": [
             "Comparar duas coalizões e analisar o que muda quando a primeira proposta é rejeitada. Relacionar a comparação ao apoio necessário para aprovar a proposta e ao valor de continuar a negociação."
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 98"
-            },
-            {
-              "id": "poliarquia"
-            }
           ]
         },
         {
           "titulo": "Entrega",
           "itens": [
             "10 de junho"
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 98"
-            }
           ]
         }
       ],
@@ -730,38 +472,17 @@ const CURSO = {
       "data": "2027-06-10",
       "titulo": "Jogos bayesianos",
       "resumo": "Introdução aos jogos com assimetria de informação e tipos.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 100–103"
-        }
-      ],
       "secoes": [
         {
           "titulo": "Poliarquia · Sondagem do bairro (atividade provisória)",
           "itens": [
             "Retomar a sondagem do bairro para analisar como duas perguntas mudam a inferência sobre a preferência de um eleitor."
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 103"
-            },
-            {
-              "id": "poliarquia"
-            }
           ]
         },
         {
           "titulo": "Entrega",
           "itens": [
             "17 de junho (data prevista)"
-          ],
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linha 103"
-            }
           ]
         }
       ],
@@ -770,25 +491,13 @@ const CURSO = {
           "id": "topico-13a",
           "rotulo": "13A",
           "titulo": "Assimetria de informação",
-          "resumo": "A aula introduz situações em que os jogadores decidem com informações diferentes sobre características relevantes do jogo.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 100–101"
-            }
-          ]
+          "resumo": "A aula introduz situações em que os jogadores decidem com informações diferentes sobre características relevantes do jogo."
         },
         {
           "id": "topico-13b",
           "rotulo": "13B",
           "titulo": "Tipos de jogador",
           "resumo": "O tipo representa uma característica relevante para a decisão. Conhecer o próprio tipo e ter informação incompleta sobre o do outro muda o problema estratégico.",
-          "fontes": [
-            {
-              "id": "programa",
-              "trecho": "linhas 100–101"
-            }
-          ],
           "depende_de": [
             {
               "id": "topico-13a",
@@ -822,12 +531,6 @@ const CURSO = {
       "data": "2027-06-17",
       "titulo": "Jogos bayesianos: sinalização",
       "resumo": "Modelos de sinalização.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 105–106"
-        }
-      ],
       "depende_de": [
         {
           "id": "topico-13b",
@@ -855,26 +558,14 @@ const CURSO = {
       "id": "aula-15",
       "rotulo": "Aula 15",
       "data": "2027-06-24",
-      "titulo": "Revisão",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linha 108"
-        }
-      ]
+      "titulo": "Revisão"
     },
     {
       "id": "aula-16",
       "rotulo": "Aula 16",
       "data": "2027-07-01",
       "titulo": "Prova",
-      "resumo": "Prova final composta de uma seleção dos exercícios feitos em casa, conforme a seção de avaliação do programa.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linha 110 e linhas 125–129"
-        }
-      ]
+      "resumo": "Prova final composta de uma seleção dos exercícios feitos em casa, conforme a seção de avaliação do programa."
     }
   ],
   "trilhas": [
@@ -907,79 +598,6 @@ const CURSO = {
         "aula-14",
         "aula-15",
         "aula-16"
-      ]
-    }
-  ],
-  "programa": [
-    {
-      "titulo": "Dados do curso",
-      "itens": [
-        "Docente: Manoel Galdino. Sala 2081. Atendimento às quintas, às 19h. E-mail mgaldino@usp.br."
-      ],
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 20–28"
-        },
-        {
-          "id": "repositorio"
-        }
-      ]
-    },
-    {
-      "titulo": "Motivação",
-      "itens": [
-        "Pensar a política pela teoria dos jogos é considerar as circunstâncias, as regras e o que os outros atores provavelmente farão.",
-        "Um aumento da multa pelo descarte irregular, por exemplo, pode levar algumas empresas a descartar os resíduos de forma correta e outras a buscar lugares menos fiscalizados. A teoria dos jogos ajuda a analisar como o governo pode antecipar essas reações e ajustar a fiscalização.",
-        "As listas de exercícios treinam a leitura das hipóteses, a reconstrução dos argumentos e a aplicação do raciocínio a novos problemas."
-      ],
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 31–37"
-        }
-      ]
-    },
-    {
-      "titulo": "Objetivos",
-      "itens": [
-        "Aprender os principais conceitos de equilíbrio e conhecer aplicações de modelos formais em ciência política e relações internacionais.",
-        "Os exemplos incluem barganha legislativa de Baron e Ferejohn, agregação de informação com eleitores desinformados e causas de guerras. Modelos sobre racismo e discriminação podem ser apresentados se houver tempo."
-      ],
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 40–44"
-        }
-      ]
-    },
-    {
-      "titulo": "Avaliação",
-      "itens": [
-        "Exercícios valem 30% da nota. As listas serão quase semanais e entregues na semana seguinte. A nota registra a proporção de listas entregues com esforço demonstrado. Se todas forem entregues, a nota é 10. Se 90% forem entregues, a nota é 9.",
-        "Algumas listas usam Poliarquia. Os estudantes podem jogar toda a trajetória. Cada atividade indica uma fase e pede a análise de uma decisão com base no conteúdo estudado. As listas trazem os dados ou cenários comuns necessários.",
-        "A prova final vale 70% da nota e será integralmente composta de uma seleção dos exercícios feitos em casa. A nota final é a média ponderada das notas dos exercícios e da prova."
-      ],
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 115–129"
-        },
-        {
-          "id": "poliarquia"
-        }
-      ]
-    },
-    {
-      "titulo": "Bibliografia",
-      "itens": [
-        "O texto principal é o livro de Teoria dos Jogos do docente, baseado nas notas das aulas anteriores e disponível gratuitamente na web. A bibliografia geral complementar reúne seis livros."
-      ],
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linhas 131–147"
-        }
       ]
     }
   ],
@@ -1018,132 +636,234 @@ const CURSO = {
       "titulo": "Recuperação (data proposta)"
     }
   ],
-  "leituras": [
-    {
-      "id": "texto-principal",
-      "titulo": "Teoria dos Jogos",
-      "referencia": "Livro de Manoel Galdino em preparação, elaborado a partir de notas de aula. Texto principal.",
-      "url": "https://mgaldino.github.io/Teoria-dos-Jogos/"
-    },
-    {
-      "id": "cap-negociacoes",
-      "titulo": "Capacitação em Negociações Internacionais",
-      "referencia": "Amâncio, J. O. e Onuki, Janina. Global South Press, 2015. Material suplementar."
-    },
-    {
-      "id": "negociacoes",
-      "titulo": "Negociações Internacionais: Conceitos, Técnicas e Casos",
-      "referencia": "Amâncio, J. O. Edusp, 2021. Material suplementar."
-    },
-    {
-      "id": "fiani",
-      "titulo": "Teoria dos jogos: para cursos de administração e economia",
-      "referencia": "Fiani, R. Elsevier Brasil, 2015. Material suplementar."
-    },
-    {
-      "id": "critical",
-      "titulo": "Game Theory: A Critical Text",
-      "referencia": "Heap, S. P. H., Heap, S. H. e Varoufakis, Y. Psychology Press, 2004. Material suplementar."
-    },
-    {
-      "id": "strategy",
-      "titulo": "Strategy and Politics: An Introduction to Game Theory",
-      "referencia": "Niou, E. e Ordeshook, P. C. Routledge, 2015. Material suplementar."
-    },
-    {
-      "id": "tadelis",
-      "titulo": "Game Theory: An Introduction",
-      "referencia": "Tadelis, S. Princeton University Press, 2013. Material suplementar."
-    }
-  ],
-  "fontes": [
-    {
-      "id": "programa",
-      "titulo": "Programa FLP0464 (R Markdown)",
-      "url": "https://github.com/mgaldino/mgaldino.github.io/blob/main/ensino/flp0464/_fontes/programa.Rmd"
-    },
-    {
-      "id": "repositorio",
-      "titulo": "Repositório indicado no programa",
-      "url": "https://github.com/mgaldino/Curso-Teoria-dos-Jogos"
-    },
-    {
-      "id": "poliarquia",
-      "titulo": "Poliarquia",
-      "url": "https://poliarquia-csex.pages.dev/"
-    },
-    {
-      "id": "baron-ferejohn",
-      "titulo": "Baron e Ferejohn (1989), Bargaining in Legislatures",
-      "url": "https://doi.org/10.2307/1961664"
-    },
-    {
-      "id": "programa-pdf",
-      "titulo": "Baixar programa em PDF",
-      "url": "materiais/programa.pdf",
-      "baixar": true
-    }
-  ],
   "pratica": [
     {
       "titulo": "Associação de bairro",
       "aula": "aula-2",
       "topico": "topico-2a",
-      "texto": "Disputar uma eleição e comparar o que conta como um bom resultado para os perfis carreirista e de convicção. Entrega em 18/03.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linha 56"
-        }
-      ]
+      "texto": "Disputar uma eleição e comparar o que conta como um bom resultado para os perfis carreirista e de convicção. Entrega em 18/03."
     },
     {
       "titulo": "Conselho da região",
       "aula": "aula-5",
       "topico": "topico-5c",
-      "texto": "Prever o que acontece quando entra uma terceira chapa e usar melhores respostas para analisar como as duas chapas iniciais poderiam reagir. Entrega em 15/04.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linha 69"
-        }
-      ]
+      "texto": "Prever o que acontece quando entra uma terceira chapa e usar melhores respostas para analisar como as duas chapas iniciais poderiam reagir. Entrega em 15/04."
     },
     {
       "titulo": "Campanha a vereador",
       "aula": "aula-7",
       "topico": "aula-7",
-      "texto": "Usar os pagamentos esperados para calcular uma mistura de visitas e reavaliá-la quando muda a pesquisa. Entrega em 29/04.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linha 77"
-        }
-      ]
+      "texto": "Usar os pagamentos esperados para calcular uma mistura de visitas e reavaliá-la quando muda a pesquisa. Entrega em 29/04."
     },
     {
       "titulo": "Câmara",
       "aula": "aula-12",
       "topico": "topico-12b",
-      "texto": "Comparar duas coalizões e analisar o que muda quando a primeira proposta é rejeitada. Relacionar a comparação ao apoio necessário para aprovar a proposta e ao valor de continuar a negociação. Entrega em 10/06.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linha 98"
-        }
-      ]
+      "texto": "Comparar duas coalizões e analisar o que muda quando a primeira proposta é rejeitada. Relacionar a comparação ao apoio necessário para aprovar a proposta e ao valor de continuar a negociação. Entrega em 10/06."
     },
     {
       "titulo": "Sondagem do bairro (provisória)",
       "aula": "aula-13",
       "topico": "topico-13b",
-      "texto": "Retomar a sondagem do bairro para analisar como duas perguntas mudam a inferência sobre a preferência de um eleitor. Atividade provisória. Entrega prevista para 17/06.",
-      "fontes": [
-        {
-          "id": "programa",
-          "trecho": "linha 103"
-        }
-      ]
+      "texto": "Retomar a sondagem do bairro para analisar como duas perguntas mudam a inferência sobre a preferência de um eleitor. Atividade provisória. Entrega prevista para 17/06."
     }
-  ]
+  ],
+  "livro": {
+    "titulo": "Introdução à Teoria dos Jogos para Ciências Sociais",
+    "url": "https://mgaldino.github.io/Teoria-dos-Jogos/",
+    "aulas": [
+      {
+        "aula": "aula-1",
+        "trechos": [
+          {
+            "titulo": "§4.3 · Jogos na forma normal ou estratégica",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-na-forma-normal.html#jogos-na-forma-normal-ou-estrat%C3%A9gica"
+          }
+        ],
+        "atividade": "No Dilema do Prisioneiro, identifique os jogadores e as escolhas de cada um. Mantenha fixa a confissão da primeira pessoa. O que muda para ela se a segunda troca o silêncio pela confissão?",
+        "resposta": "Os dois presos escolhem entre confessar e ficar em silêncio. Com a primeira pessoa confessando, os pagamentos passam de (0, −20) para (−10, −10) quando a segunda confessa. A primeira perde 10 na escala da matriz, embora tenha mantido sua escolha."
+      },
+      {
+        "aula": "aula-2",
+        "trechos": [
+          {
+            "titulo": "§2.5 · O exemplo dos sucos de limão",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/racionalidade-e-rela%C3%A7%C3%B5es-de-prefer%C3%AAncia.html#fun%C3%A7%C3%B5es-de-payoff"
+          }
+        ],
+        "atividade": "Ordene os três sucos do livro pelo lucro de vender uma unidade. Depois, suponha que produzir o de alta qualidade passe a custar 20, com o preço de venda ainda em 32. Qual das três opções você escolheria?",
+        "resposta": "Os lucros originais são 5, 10 e 7 para as qualidades baixa, média e alta. A média vem primeiro. Com o novo custo, o lucro da alta sobe a 12 e ela passa a ser preferida."
+      },
+      {
+        "aula": "aula-3",
+        "trechos": [
+          {
+            "titulo": "Exercício 3.5 · A escolha de Alice",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/incerteza-risco-e-utilidade-esperada.html#exr:unnamed-chunk-18"
+          }
+        ],
+        "atividade": "Compare o emprego seguro e o empreendimento de Alice. Primeiro use a renda esperada. Depois calcule a utilidade esperada atribuindo a cada renda uma utilidade igual à sua raiz quadrada. A escolha muda?",
+        "resposta": "A renda esperada é de 55 mil no empreendimento e 50 mil no emprego. Com a raiz quadrada, a utilidade esperada do empreendimento é 208,11 e a do emprego é 223,61. A primeira comparação favorece empreender. A segunda favorece o emprego seguro."
+      },
+      {
+        "aula": "aula-4",
+        "trechos": [
+          {
+            "titulo": "§5.5 · Eliminação iterativa de estratégias estritamente dominadas",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/solucao-de-um-jogo.html#elimina%C3%A7%C3%A3o-iterativa-de-estrat%C3%A9gias-estritamente-dominadas-iesds-em-ingl%C3%AAs-eieed-em-pt"
+          }
+        ],
+        "atividade": "Na matriz com Alto, Médio e Baixo, risque uma estratégia por vez. Em cada passo, diga qual alternativa rende estritamente mais contra todas as escolhas do outro jogador que ainda estão na matriz.",
+        "resposta": "Uma sequência é eliminar Baixo por Médio, Esquerda por Centro, Alto por Médio e Direita por Centro. Resta (Médio, Centro), com pagamentos (1, 5). A comparação de cada passo usa a matriz que sobrou do passo anterior."
+      },
+      {
+        "aula": "aula-5",
+        "trechos": [
+          {
+            "titulo": "§6.6 · Competição eleitoral sem incerteza",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash.html#aplica%C3%A7%C3%A3o---competi%C3%A7%C3%A3o-eleitoral-sem-incerteza"
+          }
+        ],
+        "atividade": "No exemplo com 101 eleitores, A anuncia −9 e B anuncia 12. Calcule o placar pelo ponto médio entre as plataformas. Depois mantenha A em −9 e leve B a 0. O perfil original passa no teste de Nash?",
+        "resposta": "O primeiro ponto médio é 1,5. A vence por 52 a 49. Com B em 0, o ponto médio vai a −4,5 e B vence por 55 a 46. Como B melhora mudando sozinho, o perfil original falha no teste de Nash."
+      },
+      {
+        "aula": "aula-6",
+        "trechos": [
+          {
+            "titulo": "Cap. 7 · Cara ou coroa",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash-em-estrat%C3%A9gias-mistas.html#equil%C3%ADbrio-de-nash-em-estrat%C3%A9gias-mistas"
+          }
+        ],
+        "atividade": "Na matriz de cara ou coroa, chame de q a probabilidade de o jogador 2 escolher cara. Que pagamento esperado cada escolha dá ao jogador 1? Qual valor de q permite que ele sorteie entre as duas escolhas em equilíbrio?",
+        "resposta": "Para o jogador 1, cara rende 2q − 1 e coroa rende 1 − 2q. Igualando os dois, q = 1/2. A indiferença do jogador 2 também exige que o primeiro escolha cara com probabilidade 1/2."
+      },
+      {
+        "aula": "aula-7",
+        "trechos": [
+          {
+            "titulo": "Cap. 7 · Campanha em dois estados, antes de Pedra, papel, tesoura",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash-em-estrat%C3%A9gias-mistas.html#equil%C3%ADbrio-de-nash-em-estrat%C3%A9gias-mistas"
+          }
+        ],
+        "atividade": "No quadro das duas candidatas, localize o caso em que a candidata 1 vai a B e a 2 vai a A. Uma pesquisa reduz a chance de vitória da 1 nesse caso de 0,9 para 0,7. Antes de olhar o resultado no livro, preveja quem passará a ir mais a A e refaça as duas condições de indiferença.",
+        "resposta": "Antes da pesquisa, cada candidata escolhe A com probabilidade 3/7. Depois, a probabilidade vai a 1/5 para a candidata 1 e a 3/5 para a 2. O aumento das visitas da candidata 2 a A muda os incentivos da candidata 1."
+      },
+      {
+        "aula": "aula-8",
+        "trechos": [
+          {
+            "titulo": "§8.2 · A árvore de Bach e Stravinski",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-din%C3%A2micos.html#jogo-na-forma-extensiva"
+          }
+        ],
+        "atividade": "Na Figura 8.1, marque quem decide primeiro, os nós em que Nina escolhe e os resultados ao fim dos ramos. Se Serena escolher Bach, siga esse ramo e encontre a melhor resposta de Nina.",
+        "resposta": "Serena está na raiz. Nina decide em dois nós, um após cada escolha de Serena. Há quatro resultados terminais. Depois de Bach, Nina também escolhe Bach, pois recebe 1 em vez de 0."
+      },
+      {
+        "aula": "aula-9",
+        "trechos": [
+          {
+            "titulo": "§9.2 · Racionalidade sequencial e indução reversa",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/credibilidade-e-racionalidade-sequencial.html#racionalidade-sequencial-e-indu%C3%A7%C3%A3o-reversa"
+          },
+          {
+            "titulo": "§8.3 · A árvore do jogo da confiança",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-din%C3%A2micos.html#jogo-da-confian%C3%A7a"
+          }
+        ],
+        "atividade": "Comece pelo fim do jogo da confiança. Suponha que o jogador 2 prometeu cooperar. O que ele escolheria se o jogador 1 de fato confiasse? Com essa previsão, o que o primeiro jogador faz?",
+        "resposta": "Após a confiança, o jogador 2 prefere não cooperar, pois recebe 2 em vez de 1. Ao prever isso, o jogador 1 escolhe não confiar e recebe 0 em vez de −1. A avaliação da promessa exige resolver um nó que fica fora do caminho de equilíbrio."
+      },
+      {
+        "aula": "aula-10",
+        "trechos": [
+          {
+            "titulo": "§9.4 · Equilíbrio perfeito em subjogos",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/credibilidade-e-racionalidade-sequencial.html#equil%C3%ADbrio-de-nash-perfeito-de-subjogo"
+          },
+          {
+            "titulo": "§9.5 · Exercício de Rosa, Ernesto e Karl",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/credibilidade-e-racionalidade-sequencial.html#exerc%C3%ADcios-5"
+          }
+        ],
+        "atividade": "No exercício de Rosa, Ernesto e Karl, marque os nós que iniciam subjogos. Resolva as escolhas de trás para frente e diga quem Karl põe para jogar primeiro.",
+        "resposta": "Há sete subjogos, contando o jogo inteiro. Quem decide em segundo acompanha a escolha de quem abriu a rodada. Rosa começa por Berlim e Ernesto por Havana. Karl escolhe Ernesto, e os dois terminam em Havana."
+      },
+      {
+        "aula": "aula-11",
+        "trechos": [
+          {
+            "titulo": "§10.2 · Jogo do ultimato",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#jogo-do-ultimato"
+          },
+          {
+            "titulo": "§10.6.1 · Valor de continuação em Rubinstein",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#valor-de-continua%C3%A7%C3%A3o"
+          }
+        ],
+        "atividade": "Serena oferece uma divisão de um bolo a Martín. Encontre a menor parcela que ele aceita no ultimato com desacordo zero e depois no jogo de ofertas alternadas sem prazo final. Use desconto comum de 1/2 e aceitação na indiferença.",
+        "resposta": "Martín aceita zero no ultimato. Em Rubinstein, Serena fica com 2/3 e Martín recebe 1/3. Ao rejeitar, ele pode propor na rodada seguinte e obter 2/3, que valem (1/2) × (2/3) = 1/3 hoje."
+      },
+      {
+        "aula": "aula-12",
+        "trechos": [
+          {
+            "titulo": "§10.7 · O modelo de Baron–Ferejohn",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#modelo-de-baron-ferejohn-de-bargana-legislativa"
+          },
+          {
+            "titulo": "§10.9 · Modelo de dois períodos",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/barganha.html#modelo-de-dois-per%C3%ADodos"
+          }
+        ],
+        "atividade": "Aplique o modelo de dois períodos a três legisladores que dividem 1. A proposta passa por maioria, cada legislador tem a mesma chance de propor na rodada seguinte, o desconto é 3/5 e o desacordo final vale zero. Com voto favorável na indiferença, quanto é preciso oferecer a outro legislador para aprovar a primeira proposta?",
+        "resposta": "No último período, quem propõe pode ficar com 1. Por isso, o valor presente de rejeitar no primeiro período é (3/5) × (1/3) = 1/5 para cada legislador. O proponente oferece 1/5 a um dos outros dois, reúne a maioria e retém 4/5."
+      },
+      {
+        "aula": "aula-13",
+        "trechos": [
+          {
+            "titulo": "§11.3 · Incumbente democrata ou golpista",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-bayesianos.html#jogo-bayesiano-incumbente-democrata-ou-golpista"
+          }
+        ],
+        "atividade": "Nas duas matrizes do livro, suponha que ambos os tipos de incumbente escolham não cooperar. Qual é a melhor resposta da oposição se ela atribui 75% de chance ao tipo democrata? E se atribui 25%?",
+        "resposta": "Com 75%, cooperar rende 1,75 e não cooperar rende 1,25 em expectativa. Com 25%, os valores se invertem. O limiar é 50%. As duas respostas foram calculadas mantendo fixas as ações de cada tipo de incumbente."
+      },
+      {
+        "aula": "aula-14",
+        "trechos": [
+          {
+            "titulo": "Cap. 11 · Como um júri atualiza a crença após um sinal",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-bayesianos.html#aplica%C3%A7%C3%A3o---vota%C3%A7%C3%A3o-em-um-j%C3%BAri"
+          }
+        ],
+        "atividade": "Use o cálculo do júri numa extensão do exercício do incumbente. Os dois tipos são igualmente prováveis. O democrata sempre aceita fiscalização independente e o golpista aceita em um quarto dos casos. Qual a probabilidade de ser democrata após uma aceitação? E após uma recusa?",
+        "resposta": "Após a aceitação, a probabilidade é (1/2) ÷ [(1/2) + (1/2) × (1/4)] = 4/5. Após recusa, é zero. Isso atualiza as crenças dadas as escolhas de sinal. Para verificar equilíbrio, avalie também se cada tipo prefere a escolha de sinal que lhe foi atribuída."
+      },
+      {
+        "aula": "aula-15",
+        "trechos": [
+          {
+            "titulo": "Exercício 11.4 · Comparar conceitos de solução",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/jogos-bayesianos.html#exr:unnamed-chunk-82"
+          }
+        ],
+        "atividade": "Faça uma ficha de quatro linhas. Para cada conceito, escreva o teste que faria em um exemplo: eliminação estrita, Nash, perfeição em subjogos e Nash bayesiano. Use, respectivamente, as matrizes da Aula 4, a eleição da Aula 5, a árvore da Aula 10 e o incumbente da Aula 13.",
+        "resposta": "Na eliminação estrita, procure uma alternativa que dê pagamento estritamente maior contra cada perfil restante dos demais. Em Nash, procure um desvio unilateral lucrativo. Para a perfeição, repita o teste de Nash em cada subjogo. Em Nash bayesiano, confira a melhor resposta esperada de cada tipo, dadas as suas crenças."
+      },
+      {
+        "aula": "aula-16",
+        "trechos": [
+          {
+            "titulo": "§6.3 · O jogo dos números de 1 a 9",
+            "url": "https://mgaldino.github.io/Teoria-dos-Jogos/equil%C3%ADbrio-de-nash.html#equil%C3%ADbrio-de-nash-1"
+          }
+        ],
+        "atividade": "Para revisar antes da prova, volte ao jogo dos números. Se a soma for no máximo 10, cada jogadora fica com o número que escolheu. Acima de 10, ambas recebem zero. Justifique por que (4, 6) é Nash e encontre um desvio lucrativo em (3, 6).",
+        "resposta": "Em (4, 6), aumentar o número faz a soma ultrapassar 10 e reduzir diminui o próprio pagamento. Em (3, 6), a primeira jogadora ganha ao mudar de 3 para 4. Essa mudança mantém a soma dentro do limite."
+      }
+    ]
+  }
 };

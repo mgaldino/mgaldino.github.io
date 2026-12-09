@@ -5,32 +5,32 @@ const course = CURSO.curso;
 const locale = course.idioma ?? 'pt-BR';
 const labels = {
   'pt-BR': {
-    skip: 'Ir para o conteúdo', sections: 'Seções do curso', map: 'Percurso', program: 'Programa',
-    practice: 'Prática', readings: 'Leituras', programPdf: 'Programa em PDF', teaching: 'Ensino', footerLinks: 'Links do rodapé',
+    skip: 'Ir para o conteúdo', sections: 'Seções do curso', map: 'Percurso',
+    practice: 'Prática', book: 'Livro', programPdf: 'Programa em PDF', teaching: 'Ensino', footerLinks: 'Links do rodapé',
     start: 'Começar o curso', explore: 'Ver o mapa', mapTitle: 'Mapa das aulas', searchButton: 'Buscar',
     search: 'Buscar aulas e tópicos', none: 'Nenhum resultado.', schedule: 'Cronograma', lessons: 'Aulas',
     requirement: 'Requisito', suggestion: 'Preparação sugerida', proposed: 'Sugestão',
     instruction: 'Passe o cursor ou use Tab para ver as conexões.',
     tapHint: 'Toque para destacar. Toque de novo para abrir.', tapAgain: 'Toque de novo para abrir.',
     openHint: 'Selecione um cartão para abrir o roteiro.',
-    preparation: 'O que este conteúdo retoma', usedBy: 'Usos posteriores', sources: 'Fontes', topics: 'Tópicos da aula',
-    lessonReadings: 'Leituras da aula',
-    mandatory: 'Obrigatória', complementary: 'Complementar', previous: 'Voltar ao mapa',
+    preparation: 'O que este conteúdo retoma', usedBy: 'Usos posteriores', topics: 'Tópicos da aula',
+    previous: 'Voltar ao mapa', backToBook: 'Voltar às leituras', lessonBook: 'Livro da aula',
+    lessonInMap: 'Ver aula no percurso', checkAnswer: 'Conferir resposta',
     takes: 'Retoma', usedIn: 'Usado em', connection: 'vínculo', connections: 'vínculos',
     solution: 'Ver solução', resource: 'Abrir material', light: 'Ativar tema claro', dark: 'Ativar tema escuro',
   },
   en: {
-    skip: 'Skip to content', sections: 'Course sections', map: 'Map', program: 'Syllabus',
-    practice: 'Practice', readings: 'Readings', programPdf: 'Syllabus PDF', teaching: 'Teaching', footerLinks: 'Footer links',
+    skip: 'Skip to content', sections: 'Course sections', map: 'Map',
+    practice: 'Practice', book: 'Book', programPdf: 'Syllabus PDF', teaching: 'Teaching', footerLinks: 'Footer links',
     start: 'Start the course', explore: 'See the map', mapTitle: 'Lesson map', searchButton: 'Search',
     search: 'Find lessons and topics', none: 'No results.', schedule: 'Schedule', lessons: 'Lessons',
     requirement: 'Requirement', suggestion: 'Suggested preparation', proposed: 'Suggestion',
     instruction: 'Point at a card or use Tab to see connections.',
     tapHint: 'Tap to highlight. Tap again to open.', tapAgain: 'Tap again to open.',
     openHint: 'Select a card to open the lesson.',
-    preparation: 'Builds on', usedBy: 'Used later', sources: 'Sources', topics: 'Lesson topics',
-    lessonReadings: 'Lesson readings',
-    mandatory: 'Required', complementary: 'Supplementary', previous: 'Back to the map',
+    preparation: 'Builds on', usedBy: 'Used later', topics: 'Lesson topics',
+    previous: 'Back to the map', backToBook: 'Back to the readings', lessonBook: 'Lesson reading',
+    lessonInMap: 'View lesson on the map', checkAnswer: 'Check your answer',
     takes: 'Builds on', usedIn: 'Used in', connection: 'connection', connections: 'connections',
     solution: 'See solution', resource: 'Open resource', light: 'Switch to light theme', dark: 'Switch to dark theme',
   },
@@ -46,8 +46,8 @@ for (const lesson of lessons.values()) {
     parents.set(topic.id, lesson);
   }
 }
-const readings = new Map((CURSO.leituras ?? []).map(reading => [reading.id, reading]));
-const sources = new Map((CURSO.fontes ?? []).map(source => [source.id, source]));
+const book = CURSO.livro;
+const bookActivities = new Map((book?.aulas ?? []).map(activity => [activity.aula, activity]));
 const practice = CURSO.pratica ?? [];
 const practiceForLesson = new Map();
 practice.forEach((activity, index) => {
@@ -55,10 +55,8 @@ practice.forEach((activity, index) => {
 });
 const tracks = CURSO.trilhas?.length ? CURSO.trilhas : [{ titulo: text.lessons, aulas: [...lessons.keys()] }];
 const successors = new Map([...nodes.keys()].map(id => [id, []]));
-const readingNodes = new Map([...readings.keys()].map(id => [id, []]));
 for (const node of nodes.values()) {
   for (const relation of node.depende_de ?? []) successors.get(relation.id).push({ ...relation, id: node.id });
-  for (const reading of node.leituras ?? []) readingNodes.get(reading.id).push(node.id);
 }
 
 const html = value => String(value).replace(/[&<>"']/g, character => ({
@@ -71,8 +69,8 @@ const separator = ' · ';
 const nodeName = node => [node.rotulo, node.titulo].filter(Boolean).join(separator);
 const nodeHref = id => `#mapa/${id}`;
 const nodeLink = id => `<a href="${nodeHref(id)}">${html(nodeName(nodes.get(id)))}</a>`;
+const bookHref = id => `#leituras/${id}`;
 const typeLabel = relation => relation.tipo === 'requisito' ? text.requirement : text.suggestion;
-const formatType = type => ({ obrigatoria: text.mandatory, complementar: text.complementary }[type] ?? '');
 const badge = item => item.sugestao ? `<span class="suggestion">${text.proposed}</span>` : '';
 
 function externalLink(record, label) {
@@ -82,21 +80,11 @@ function externalLink(record, label) {
   return `<a href="${html(record.url)}" ${behavior}>${html(label)} <span aria-hidden="true">${icon}</span></a>`;
 }
 
-function sourceLinks(refs) {
-  if (!refs?.length) return '';
-  return `<ul class="relation-list">${refs.map(ref => {
-    const source = sources.get(ref.id);
-    const label = [source.titulo, ref.trecho].filter(Boolean).join(separator);
-    return `<li>${externalLink(source, label)}</li>`;
-  }).join('')}</ul>`;
-}
-
-function contentBlock(section, level, className) {
-  return `<section class="${className}">
-    <h${level}>${html(section.titulo)}</h${level}>
+function lessonSection(section) {
+  return `<section class="detail-group">
+    <h2>${html(section.titulo)}</h2>
     ${badge(section)}
     <div class="section-body">${section.itens.map(item => `<p>${html(item)}</p>`).join('')}</div>
-    ${sourceLinks(section.fontes)}
   </section>`;
 }
 
@@ -111,23 +99,20 @@ function relationsBlock(title, relations) {
   </section>`;
 }
 
-function readingsBlock(node, lesson) {
-  const ownReadings = node.leituras?.length > 0;
-  const refs = ownReadings ? node.leituras : lesson?.leituras;
-  if (!refs?.length) return '';
-  return `<section class="detail-group">
-    <h2>${ownReadings ? text.readings : text.lessonReadings}</h2>
-    <ul class="relation-list">${refs.map(ref => {
-      const summary = [formatType(ref.tipo), ref.trecho].filter(Boolean).join(separator);
-      return `<li><a href="#leituras/${ref.id}">${html(readings.get(ref.id).titulo)}</a>${summary ? `<p>${html(summary)}</p>` : ''}</li>`;
-    }).join('')}</ul>
-  </section>`;
+function bookActivity(activity) {
+  return `<ul class="relation-list book-links">${activity.trechos.map(trecho => `<li>${externalLink(trecho, trecho.titulo)}</li>`).join('')}</ul>
+    <p class="book-prompt">${html(activity.atividade)}</p>
+    <details class="book-answer">
+      <summary>${text.checkAnswer}</summary>
+      <p>${html(activity.resposta)}</p>
+    </details>`;
 }
 
 function renderLesson(node) {
   const parent = parents.get(node.id);
   const day = (parent ?? node).data;
   const context = [node.rotulo, day && dateFormat.format(calendarDate(day))].filter(Boolean);
+  const activity = bookActivities.get((parent ?? node).id);
   byId('detail').innerHTML = `
     <nav class="detail-nav" aria-label="${text.sections}">
       <a href="#lanes">← ${text.previous}</a>
@@ -137,22 +122,18 @@ function renderLesson(node) {
     <h1 id="lesson-title" tabindex="-1">${html(node.titulo)}</h1>
     ${badge(node)}
     ${node.resumo ? `<p class="summary">${html(node.resumo)}</p>` : ''}
-    ${(node.secoes ?? []).map(section => contentBlock(section, 2, 'detail-group')).join('')}
+    ${(node.secoes ?? []).map(lessonSection).join('')}
     ${node.topicos?.length ? `<section class="detail-group">
       <h2>${text.topics}</h2><ul class="relation-list">${node.topicos.map(topic => `<li>${nodeLink(topic.id)} ${badge(topic)}</li>`).join('')}</ul>
     </section>` : ''}
+    ${activity && !parent ? `<section class="detail-group book-exercise"><h2>${text.book}</h2>${bookActivity(activity)}</section>` : ''}
     ${relationsBlock(text.preparation, node.depende_de ?? [])}
     ${relationsBlock(text.usedBy, successors.get(node.id))}
-    ${readingsBlock(node, parent)}
-    ${node.fontes?.length ? `<section class="detail-group"><h2>${text.sources}</h2>${sourceLinks(node.fontes)}</section>` : ''}
+    ${activity && parent ? `<a class="text-link" href="${bookHref(parent.id)}">${text.lessonBook}</a>` : ''}
     ${practiceForLesson.has((parent ?? node).id) ? `<a class="text-link" href="#pratica/${(parent ?? node).id}">${text.practice} · Poliarquia</a>` : ''}`;
 }
 
-function renderProgram() {
-  const body = (CURSO.programa ?? []).map(section => contentBlock(section, 3, 'program-group')).join('');
-  const bibliography = [...sources.values()].map(source => `<li>${externalLink(source, source.titulo)}${source.versao ? `<p>${html(source.versao)}</p>` : ''}</li>`).join('');
-  byId('program-content').innerHTML = body + (bibliography ? `<section class="program-group"><h3>${text.sources}</h3><ul class="relation-list">${bibliography}</ul></section>` : '');
-  byId('program-content').hidden = !body && !bibliography;
+function renderCalendar() {
   const calendar = [
     ...[...lessons.values()].map(event => ({ event, lessonId: event.id })),
     ...(CURSO.agenda ?? []).map(event => ({ event })),
@@ -166,15 +147,25 @@ function renderProgram() {
   }).join('');
 }
 
-function renderReadings() {
-  byId('reading-list').innerHTML = [...readings.values()].map(reading => {
-    const assigned = readingNodes.get(reading.id);
-    return `<article id="reading-${reading.id}" class="reading">
-      <h3 id="reading-title-${reading.id}" tabindex="-1">${externalLink(reading, reading.titulo)}</h3>
-      ${reading.referencia ? `<p>${html(reading.referencia)}</p>` : ''}
-      ${assigned.length ? `<div class="source-links"><p>${text.usedIn}</p>${assigned.map(nodeLink).join('')}</div>` : ''}
-    </article>`;
-  }).join('');
+function renderBook(id) {
+  const content = byId('book-content');
+  if (id) {
+    content.innerHTML = `<nav class="detail-nav" aria-label="${text.book}">
+        <a href="#leituras">← ${text.backToBook}</a>
+        <a href="${nodeHref(id)}">${text.lessonInMap}</a>
+      </nav>
+      <article class="book-exercise">
+        <h3 id="book-lesson-title" tabindex="-1">${html(nodeName(lessons.get(id)))}</h3>
+        ${bookActivity(bookActivities.get(id))}
+      </article>`;
+    return byId('book-lesson-title');
+  }
+  content.innerHTML = `<p class="book-title">${externalLink(book, book.titulo)}</p>
+    <div class="book-index">${tracks.map(track => `<section>
+      <h3>${html(track.titulo)}</h3>
+      <ul class="relation-list">${track.aulas.map(lessonId => `<li><a href="${bookHref(lessonId)}">${html(nodeName(lessons.get(lessonId)))}</a></li>`).join('')}</ul>
+    </section>`).join('')}</div>`;
+  return byId('heading-leituras');
 }
 
 function renderPractice() {
@@ -185,7 +176,6 @@ function renderPractice() {
     ${item.topico ? nodeLink(item.topico) : item.aula ? nodeLink(item.aula) : ''}
     ${item.url ? `<p>${externalLink(item, text.resource)}</p>` : ''}
     ${item.solucao ? `<details><summary>${text.solution}</summary><p>${html(item.solucao)}</p></details>` : ''}
-    ${sourceLinks(item.fontes)}
   </article>`).join('');
 }
 
@@ -386,14 +376,14 @@ lanes.addEventListener('keydown', event => {
 const search = byId('search');
 const searchResults = byId('search-results');
 const searchControl = byId('map-search');
-const views = ['mapa', 'programa', 'leituras', 'pratica'];
+const views = ['mapa', 'cronograma', 'leituras', 'pratica'];
 
 function getRoute(hash) {
   const [view, id] = hash.slice(1).split('/');
   if (!view || view === 'mapa') return { view: 'mapa', id: nodes.has(id) ? id : null };
-  if (view === 'programa') return { view };
+  if (view === 'cronograma' || view === 'programa') return { view: 'cronograma' };
   if (view === 'pratica' && practice.length) return { view, id: practiceForLesson.has(id) ? id : null };
-  if (view === 'leituras' && readings.size) return { view, id: readings.has(id) ? id : null };
+  if (view === 'leituras' && bookActivities.size) return { view, id: bookActivities.has(id) ? id : null };
   return null;
 }
 
@@ -427,11 +417,8 @@ function show(route, focus) {
     document.title = heading.textContent + separator + course.titulo;
   }
   if (route.view === 'leituras') {
-    document.querySelector('.reading.is-target')?.classList.remove('is-target');
-    if (route.id) {
-      byId(`reading-${route.id}`).classList.add('is-target');
-      heading = byId(`reading-title-${route.id}`);
-    }
+    heading = renderBook(route.id);
+    document.title = heading.textContent + separator + course.titulo;
   }
   if (route.view === 'pratica' && route.id) heading = byId(`atividade-${practiceForLesson.get(route.id)}`);
   if (focus) focusAt(heading);
@@ -533,7 +520,7 @@ if (course.ensino_url) {
   byId('teaching-link').href = course.ensino_url;
   byId('teaching-link').hidden = false;
 }
-document.querySelector('[data-view="leituras"]').hidden = !readings.size;
+document.querySelector('[data-view="leituras"]').hidden = !bookActivities.size;
 document.querySelector('[data-view="pratica"]').hidden = !practice.length;
 
 const themeButton = byId('theme-button');
@@ -554,8 +541,7 @@ themeButton.addEventListener('click', () => {
   try { localStorage.setItem(themeKey, theme); } catch { /* A escolha vale para a página atual. */ }
 });
 
-renderProgram();
-renderReadings();
+renderCalendar();
 renderPractice();
 if ('ResizeObserver' in window) new ResizeObserver(queueDraw).observe(lanes);
 else window.addEventListener('resize', queueDraw);
