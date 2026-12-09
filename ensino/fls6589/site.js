@@ -69,17 +69,11 @@ function setTheme(theme) {
   themeButton.title = label;
 }
 
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-setTheme(readLocal("tema") || (systemTheme.matches ? "escuro" : "claro"));
+setTheme(readLocal("tema") ?? "claro");
 themeButton.addEventListener("click", () => {
   const theme = document.documentElement.dataset.theme === "escuro" ? "claro" : "escuro";
   setTheme(theme);
   saveLocal("tema", theme);
-  drawConnections();
-});
-systemTheme.addEventListener("change", (event) => {
-  if (readLocal("tema")) return;
-  setTheme(event.matches ? "escuro" : "claro");
   drawConnections();
 });
 
@@ -158,7 +152,7 @@ function drawConnections() {
   const railY = mapGrid.querySelector(".map-lesson-group").getBoundingClientRect().top - bounds.top - 4;
   ctx.strokeStyle = getComputedStyle(map).getPropertyValue("--accent").trim();
   ctx.lineJoin = "round";
-  for (const { from, to, forward, direct } of displayedConnections) {
+  for (const { from, to, direct } of displayedConnections) {
     const source = positions.get(from);
     const target = positions.get(to);
     const sourceY = source.top + source.height / 2 - bounds.top;
@@ -171,7 +165,6 @@ function drawConnections() {
     const targetX = (sameColumn ? target.right : target.left) - bounds.left;
     ctx.lineWidth = direct ? 1.8 : 1.4;
     ctx.globalAlpha = direct ? 1 : .55;
-    ctx.setLineDash(forward ? [4, 3] : []);
     ctx.beginPath();
     const adjacent = fromLesson === toLesson && to.at(-1).charCodeAt(0) === from.at(-1).charCodeAt(0) + 1;
     if (adjacent) {
@@ -227,8 +220,8 @@ function showConnections() {
   } else {
     mapNote.innerHTML = `
       <strong>${active}</strong>
-      ${previousCodes.size ? `<span class="map-key">Retoma ${topicSummary(previousCodes)}</span>` : ""}
-      ${followingCodes.size ? `<span class="map-key map-key-forward">Usado em ${topicSummary(followingCodes)}</span>` : ""}
+      ${previousCodes.size ? `<span>Retoma ${topicSummary(previousCodes)}</span>` : ""}
+      ${followingCodes.size ? `<span>Usado em ${topicSummary(followingCodes)}</span>` : ""}
       ${indirectCodes.size ? '<span class="map-key-hint">Traços claros passam por outro tópico</span>' : ""}`;
   }
   drawConnections();
