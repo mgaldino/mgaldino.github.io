@@ -299,6 +299,13 @@ const CURSO = {
             }
           ]
         }
+      ],
+      "depende_de": [
+        {
+          "id": "topico-4b",
+          "tipo": "preparacao",
+          "motivo": "A eliminação estrita reduz os perfis a examinar, pois uma estratégia estritamente dominada nunca é uma melhor resposta."
+        }
       ]
     },
     {
@@ -356,6 +363,13 @@ const CURSO = {
               "motivo": "O critério de melhor resposta também se aplica quando o adversário usa uma mistura."
             }
           ]
+        }
+      ],
+      "depende_de": [
+        {
+          "id": "aula-5",
+          "tipo": "preparacao",
+          "motivo": "A condição de melhores respostas mútuas se mantém, agora comparando utilidades esperadas diante das misturas dos demais."
         }
       ]
     },
@@ -502,6 +516,11 @@ const CURSO = {
               "id": "topico-9a",
               "tipo": "preparacao",
               "motivo": "A indução em árvores fornece exemplos de escolhas ótimas depois de diferentes histórias."
+            },
+            {
+              "id": "topico-5a",
+              "tipo": "preparacao",
+              "motivo": "A comparação de desvios unilaterais reaparece quando se avalia a melhor decisão em cada ponto do jogo."
             }
           ]
         }
@@ -524,6 +543,11 @@ const CURSO = {
           "id": "topico-9b",
           "tipo": "preparacao",
           "motivo": "A perfeição em subjogos compara o que cada jogador prefere fazer nas continuações do jogo."
+        },
+        {
+          "id": "aula-5",
+          "tipo": "preparacao",
+          "motivo": "Um equilíbrio perfeito em subjogos precisa ser um equilíbrio de Nash no jogo inteiro e em cada subjogo."
         }
       ]
     },
@@ -575,6 +599,11 @@ const CURSO = {
               "id": "topico-9a",
               "tipo": "preparacao",
               "motivo": "A árvore do ultimato pode ser lida a partir da decisão final de aceitar ou rejeitar."
+            },
+            {
+              "id": "aula-10",
+              "tipo": "preparacao",
+              "motivo": "A perfeição em subjogos exclui ameaças de rejeição que o receptor não teria incentivo a cumprir ao receber a oferta."
             }
           ]
         }
@@ -610,6 +639,18 @@ const CURSO = {
               "id": "baron-ferejohn",
               "trecho": "regra fechada e decisão de continuar a negociação"
             }
+          ],
+          "depende_de": [
+            {
+              "id": "topico-4a",
+              "tipo": "preparacao",
+              "motivo": "Baron e Ferejohn excluem estratégias fracamente dominadas na votação. Votar contra a alternativa estritamente preferida dá o mesmo resultado quando o voto não decide e um resultado pior quando decide."
+            },
+            {
+              "id": "topico-8a",
+              "tipo": "preparacao",
+              "motivo": "A árvore separa a escolha do proponente, a proposta, a votação e a continuação em caso de rejeição."
+            }
           ]
         },
         {
@@ -637,6 +678,11 @@ const CURSO = {
               "id": "topico-11b",
               "tipo": "preparacao",
               "motivo": "A decisão de aceitar ou rejeitar estudada no ultimato prepara a comparação com o que se espera obter depois da rejeição."
+            },
+            {
+              "id": "topico-11a",
+              "tipo": "preparacao",
+              "motivo": "Como no modelo de Rubinstein, o valor de continuar a negociação ajuda a determinar quanto exigir para aceitar a oferta atual."
             }
           ]
         }
@@ -668,6 +714,13 @@ const CURSO = {
               "trecho": "linha 98"
             }
           ]
+        }
+      ],
+      "depende_de": [
+        {
+          "id": "aula-10",
+          "tipo": "preparacao",
+          "motivo": "A análise exige que propostas e votos formem um equilíbrio em cada subjogo, inclusive após uma rejeição."
         }
       ]
     },
@@ -744,6 +797,23 @@ const CURSO = {
             }
           ]
         }
+      ],
+      "depende_de": [
+        {
+          "id": "topico-1b",
+          "tipo": "preparacao",
+          "motivo": "A forma normal é retomada com estratégias puras que atribuem uma ação a cada tipo possível do jogador."
+        },
+        {
+          "id": "aula-3",
+          "tipo": "preparacao",
+          "motivo": "Cada tipo calcula a utilidade esperada de uma ação usando as probabilidades dos tipos dos demais, dado o que observa."
+        },
+        {
+          "id": "aula-5",
+          "tipo": "preparacao",
+          "motivo": "O conceito de melhor resposta permite verificar se algum tipo ganharia ao mudar de ação, dadas suas crenças e as estratégias dos demais."
+        }
       ]
     },
     {
@@ -763,6 +833,21 @@ const CURSO = {
           "id": "topico-13b",
           "tipo": "preparacao",
           "motivo": "Um jogo de sinalização usa tipos para representar o que o emissor sabe sobre si e o receptor precisa inferir."
+        },
+        {
+          "id": "aula-8",
+          "tipo": "preparacao",
+          "motivo": "A árvore organiza o sorteio do tipo pela Natureza, a escolha do sinal pelo emissor e a resposta de quem observa o sinal."
+        },
+        {
+          "id": "topico-9b",
+          "tipo": "preparacao",
+          "motivo": "A racionalidade sequencial exige que a resposta do receptor seja ótima dadas as crenças depois de cada sinal."
+        },
+        {
+          "id": "aula-5",
+          "tipo": "preparacao",
+          "motivo": "O teste de desvios unilaterais reaparece na comparação dos sinais que cada tipo de emissor poderia enviar."
         }
       ]
     },
@@ -975,7 +1060,6 @@ const CURSO = {
     {
       "id": "programa",
       "titulo": "Programa FLP0464 (R Markdown)",
-      "versao": "Agenda preliminar do 1º semestre de 2027. Revisão de 09/12/2026. SHA-256 bff0026a049ff8332c7583612a4e19948372de9ecfe53a51213c940efc767ec0.",
       "url": "https://github.com/mgaldino/mgaldino.github.io/blob/main/ensino/flp0464/_fontes/programa.Rmd"
     },
     {

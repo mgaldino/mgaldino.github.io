@@ -6,7 +6,7 @@ const locale = course.idioma ?? 'pt-BR';
 const labels = {
   'pt-BR': {
     skip: 'Ir para o conteúdo', sections: 'Seções do curso', map: 'Percurso', program: 'Programa',
-    practice: 'Prática', readings: 'Leituras', source: 'Programa original', teaching: 'Ensino', footerLinks: 'Links do rodapé',
+    practice: 'Prática', readings: 'Leituras', programPdf: 'Programa em PDF', teaching: 'Ensino', footerLinks: 'Links do rodapé',
     start: 'Começar o curso', explore: 'Ver o mapa', mapTitle: 'Mapa das aulas', searchButton: 'Buscar',
     search: 'Buscar aulas e tópicos', none: 'Nenhum resultado.', schedule: 'Cronograma', lessons: 'Aulas',
     requirement: 'Requisito', suggestion: 'Preparação sugerida', proposed: 'Sugestão',
@@ -21,7 +21,7 @@ const labels = {
   },
   en: {
     skip: 'Skip to content', sections: 'Course sections', map: 'Map', program: 'Syllabus',
-    practice: 'Practice', readings: 'Readings', source: 'Original syllabus', teaching: 'Teaching', footerLinks: 'Footer links',
+    practice: 'Practice', readings: 'Readings', programPdf: 'Syllabus PDF', teaching: 'Teaching', footerLinks: 'Footer links',
     start: 'Start the course', explore: 'See the map', mapTitle: 'Lesson map', searchButton: 'Search',
     search: 'Find lessons and topics', none: 'No results.', schedule: 'Schedule', lessons: 'Lessons',
     requirement: 'Requirement', suggestion: 'Suggested preparation', proposed: 'Suggestion',
@@ -529,16 +529,10 @@ const dates = [...new Set([days.at(0), days.at(-1)].filter(Boolean))];
 const schedule = [dates.map(day => shortDates.format(calendarDate(day))).join('–'), course.horario].filter(Boolean);
 byId('map-calendar').textContent = schedule.join(separator);
 byId('map-calendar').hidden = !schedule.length;
-const mainSource = sources.get(course.fonte_principal);
-if (mainSource?.url) {
-  byId('source-link').href = mainSource.url;
-  byId('source-link').hidden = false;
-}
 if (course.ensino_url) {
   byId('teaching-link').href = course.ensino_url;
   byId('teaching-link').hidden = false;
 }
-byId('footer-meta').textContent = mainSource ? [mainSource.titulo, mainSource.versao].filter(Boolean).join(separator) : course.titulo;
 document.querySelector('[data-view="leituras"]').hidden = !readings.size;
 document.querySelector('[data-view="pratica"]').hidden = !practice.length;
 
