@@ -1,0 +1,150 @@
+---
+author: "Manoel Galdino"
+title: "Teoria dos Jogos - FLP0464"
+date: "`r Sys.setlocale('LC_TIME', 'pt_BR.UTF-8'); format(Sys.time(), '%d de %B de %Y')`"
+
+fontfamily: mathpazo
+fontsize: 12pt
+colorlinks: true
+urlcolor: blue
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(timeDate)
+library(tibble)
+library(dplyr)
+```
+
+# Dados do Curso
+
+E-mail: mgaldino@usp.br
+
+Site do curso: https://github.com/mgaldino/Curso-Teoria-dos-Jogos
+
+Sala do professor: 2081
+
+Horários para receber estudantes: Quintas, 19h.
+
+
+# Motivação
+
+Pensar a política pela perspectiva da teoria dos jogos é partir da ideia de que os atores agem estrategicamente. Ao decidir como agir, cada ator leva em conta as circunstâncias, as regras do jogo e o que espera que os outros façam. Quando alguma dessas condições muda, os atores podem antecipar as reações uns dos outros e ajustar suas próprias escolhas.
+
+Essa perspectiva ajuda a entender por que uma lei pode ter consequências que seus formuladores não anteciparam. Suponha que o governo aumente as multas para reduzir o descarte irregular de resíduos. Algumas empresas podem passar a descartar os resíduos corretamente. Outras podem transferir o descarte para áreas onde esperam encontrar menos fiscalização. Se o governo prevê esse deslocamento, pode mudar os locais que fiscaliza. A teoria dos jogos oferece um modo rigoroso de analisar como essas decisões se afetam e em que condições uma mudança nas regras pode produzir efeitos inesperados.
+
+O curso também ensina a usar a matemática para investigar problemas das ciências sociais. Estudar um modelo envolve compreender suas hipóteses, refazer os passos que levam a um resultado e aplicar o mesmo raciocínio a novos problemas. Nas listas de exercícios, vamos praticar esse modo de estudar.
+
+
+# Objetivos
+
+Teoria dos jogos oferece uma abordagem para analisar comportamentos racionais em situações de interdependência entre agentes. O que siginfica que quase todo fenômeno social pode ser modelado como um jogo. O objetivo do curso é fornecer uma introdução crítica à teoria dos jogos com aplicações em ciência política e relações internacionais, de forma que o curso difere nesse aspecto de outros vursos similares oferecidos em departamentos de economia, por exemplo.
+
+O curso está organizado em torno de alguns grandes temas. Em primeiro lugar, queremos que estudantes aprendam os principais conceitos de equilíbrio (Nash, etc.). Em segundo lugar, que se familiarizem com as principais aplicações de modelos formais na  ciência política e relações internacionais. Alguns exemplos de aplicações incluem o modelo de barganha em legislatura de Baron & Ferejohn, modelos de agregação de informação com eleitores desinformados, e modelos formais sobre causas de guerras. Ao final do curso, se der tempo, apresentamos alguns modelos formais sobre racismo e discriminação, para mostrar como a literatura formal têm tratado desses fenômenos.
+
+
+# Agenda preliminar do 1º semestre de 2027
+
+### Aula 1 - (04/03/2027) Apresentação do curso e dinâmica das aulas.
+O que é teoria dos jogos? Aplicações práticas. Jogos em forma normal: definições e exemplos simples.
+
+
+### Aula 2 (11/03) Preferências e Racionalidade.
+Preferências, utilidade e funções de utilidade. Racionalidade dos agentes. Representação de jogos e análise de exemplos.
+
+*Poliarquia.* Associação de bairro. Disputar uma eleição e comparar o que conta como um bom resultado para os perfis carreirista e de convicção. Entrega em 18/03.
+
+### Aula 3 - (18/03) Incerteza e Utilidade esperada
+Definição e conceitos fundamentais.
+
+### Sem aula em 25/03 (Semana Santa)
+
+### Aula 4 - (01/04) Jogos na forma normal
+Estratégias estritamente dominadas, eliminação iterada de estratégias dominadas e racionalizabilidade.
+
+### Aula 5 - (08/04) Equilíbrio de Nash
+Melhores respostas e equilíbrio de Nash em estratégias puras. Aplicações ao jogo P-beauty e ao modelo de competição eleitoral.
+
+*Poliarquia.* Conselho da região. Prever o que acontece quando entra uma terceira chapa e usar melhores respostas para analisar como as duas chapas iniciais poderiam reagir. Entrega em 15/04.
+
+### Aula 6 - (15/04) Equilíbrio de Nash em estratégias mistas
+Probabilidades sobre estratégias puras, utilidade esperada e melhores respostas. No equilíbrio, cada jogador atribui probabilidade positiva apenas às estratégias puras que maximizam a sua utilidade esperada.
+
+### Aula 7 - (22/04) Estratégias mistas
+Continuação e aplicações. Calcular os equilíbrios em estratégias mistas e verificar como as misturas mudam quando mudam os pagamentos.
+
+*Poliarquia.* Campanha a vereador. Usar os pagamentos esperados para calcular uma mistura de visitas e reavaliá-la quando muda a pesquisa. Entrega em 29/04.
+
+### Aula 8 - (29/04) Jogos na forma extensiva
+Representação em árvores de decisão e introdução à indução retroativa.
+
+
+### Aula 9 - (06/05) Jogos na Forma extensiva
+Árovre de decisão. Indução reversa. Racionalidade sequencial.
+
+### Aula 10 - (13/05) Equilíbrio perfeito de subjogo
+Equilíbiro perfeito de subjogo. Jogos sequenciais. Aplicações.
+
+
+### Aula 11 - (20/05) Modelos de Barganha
+Modelo de Ruibinstein. Jogo do Ultimato.
+
+### Sem aula em 27/05 (Corpus Christi)
+
+### Aula 12 - (03/06) Barganha legislativa
+No [modelo de Baron–Ferejohn](https://doi.org/10.2307/1961664), um legislador é reconhecido para propor uma divisão de recursos. Sob regra fechada, a proposta é votada por maioria sem emendas. Vamos estudar como se forma a coalizão vencedora e como o valor de continuar a negociação depois de uma rejeição afeta as ofertas e os votos.
+
+*Poliarquia.* Câmara. Comparar duas coalizões e analisar o que muda quando a primeira proposta é rejeitada. Relacionar a comparação ao apoio necessário para aprovar a proposta e ao valor de continuar a negociação. Entrega em 10/06.
+
+### Aula 13 -(10/06) Jogos Bayesianos
+Introdução aos jogos com assimetria de informação. Tipos.
+
+*Poliarquia (provisório).* Retomar a sondagem do bairro para analisar como duas perguntas mudam a inferência sobre a preferência de um eleitor. Entrega prevista em 17/06.
+
+### Aula 14 - (17/06) Jogos Bayesianos
+Modelos de sinalização.
+
+### Aula 15 - (24/06) Revisão
+
+### Aula 16 - (01/07) Prova
+
+### Recuperação (22/07, data proposta)
+
+
+# Avaliação
+
+### Exercícios - 30% da nota
+
+Quase semanalmente haverá uma lista de exercício, a ser entregue na semana seguinte. Os exercícios não precisam estar corretos, mas deverão ser entregues demonstrando esforço em tentar resolver as questões. 
+
+Algumas listas de exercícios incluirão uma atividade com o jogo [*Poliarquia*](https://poliarquia-csex.pages.dev/). Os estudantes podem jogar toda a trajetória ao longo do semestre. Cada atividade indicará uma fase e pedirá a análise de uma decisão com base no conteúdo estudado em aula. A lista trará os dados ou cenários comuns necessários à análise.
+
+A nota dos exercícios será computada contabilizando quantas listas cada aluno entregou -- demonstrando esforço. Se todas as listas foram entregues, a nota é 10. Se 90%, a nota é 9 e assim por diante.
+
+### Prova - 70% da nota
+
+Ao final do curso, haerá uma prova final, que será integralmente composta de uma selação dos exercícios feitos em casa. Isso significa que se todos os exercícios forem feitos, não haverá surpresa na prova.
+
+A nota final do curso é a média ponderada das notas dos exercícios e da prova, com pesos de 30% e 70%, respectivamente.
+
+# Biliografia
+
+O texto principal é o livro que estou escrevendo, que tem por base as nota de aula dos cursos passados. Ele encontra-se diposnível gratuitamente na web em: https://mgaldino.github.io/Teoria-dos-Jogos/
+
+A bibliografia abaixo contém material suplementar que pode ser útil para acompanhar o curso.
+
+Amâncio, J. O. Onuki, Janina. (2015). Capacitação em Negociações Internacionais. Global South Press.
+
+Amâncio, J. O. (2021). Negociações Internacionais: Conceitos, Técnicas e Casos. Edusp.
+
+Fiani, R. (2015). Teoria dos jogos: para cursos de administração e economia. Elsevier Brasil.
+
+Heap, S. P. H., Heap, S. H., & Varoufakis, Y. (2004). Game theory: a critical text. Psychology Press.
+
+Niou, E., & Ordeshook, P. C. (2015). Strategy and politics: an introduction to game theory. Routledge.
+
+Tadelis, S. (2013). Game theory: an introduction. Princeton university press. 
+
+
+

@@ -17,9 +17,13 @@ description: Disciplinas ministradas por Manoel Galdino no Departamento de Ciên
   <h2 id="graduacao">Graduação</h2>
 
   <div class="paper-list">
-    <article class="paper-card">
-      <h3>FLP0464 — Teoria dos Jogos para Cientistas Sociais</h3>
-      <p class="paper-meta">1º semestre de 2023, 2024, 2025</p>
+    <article class="paper-card" id="flp0464" aria-labelledby="flp0464-title">
+      <h3 id="flp0464-title">FLP0464 — Teoria dos Jogos para Cientistas Sociais</h3>
+      <p class="paper-meta">Oferta prevista para o 1º semestre de 2027 · Ofertas anteriores no 1º semestre de 2023, 2024 e 2025</p>
+      <p>Mapa das aulas, programa em PDF e atividades com o jogo Poliarquia.</p>
+      <div class="actions-row">
+        <a class="btn btn-solid" href="{{ '/ensino/flp0464/' | relative_url }}">Abrir o site do curso</a>
+      </div>
     </article>
 
     <article class="paper-card">
