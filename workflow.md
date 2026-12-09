@@ -4,19 +4,19 @@ language: pt
 lang_code: pt-BR
 title: AI Workflow
 permalink: /ai-workflow/
-description: Como uso Codex e Claude Code para revisar manuscritos, analisar dados e verificar modelos formais em ciência política.
+description: Como uso Codex e Claude Code na pesquisa em ciência política e na criação de sites interativos para disciplinas.
 ---
 
 <p class="eyebrow">Ferramentas</p>
 <section class="bio-layout" aria-labelledby="workflow-overview">
   <article class="bio-copy" id="workflow-overview">
     <h1 class="page-title">AI Workflow</h1>
-    <p class="page-intro">Uso Codex e Claude Code na pesquisa em ciência política e economia política internacional. Para tarefas recorrentes, como revisar uma estratégia causal ou conferir uma prova, uso <em>skills</em>. Cada skill reúne instruções para uma tarefa e pode trazer referências ou scripts de apoio.</p>
+    <p class="page-intro">Uso Codex e Claude Code na pesquisa em ciência política e economia política internacional e na preparação de materiais de ensino. Para tarefas recorrentes, como revisar uma estratégia causal ou montar o site de uma disciplina, uso <em>skills</em>. Cada skill reúne instruções para uma tarefa e pode trazer referências ou scripts de apoio.</p>
     <p>Comecei a organizar esse fluxo depois de conhecer o <a href="https://psantanna.com/claude-code-my-workflow/">workflow de Pedro Sant’Anna para Claude Code</a>.</p>
   </article>
 
   <aside class="profile-card" aria-labelledby="workflow-links">
-    <h2 id="workflow-links">Skills de pesquisa</h2>
+    <h2 id="workflow-links">Catálogo de skills</h2>
     <p><a href="https://github.com/mgaldino/agents-workflow#skills-de-pesquisa">Consultar o catálogo no GitHub</a></p>
     <p><a href="https://github.com/mgaldino/agents-workflow#usar-no-seu-projeto">Usar as skills no seu projeto</a></p>
   </aside>
@@ -67,6 +67,11 @@ description: Como uso Codex e Claude Code para revisar manuscritos, analisar dad
 <section class="section-block" aria-labelledby="skills-formal">
   <h2 id="skills-formal">Modelos formais</h2>
   <p>Reviso condições de equilíbrio e provas e avalio como apresentar cada resultado no artigo. Quando uso Lean, confiro a compilação da prova e a correspondência entre o enunciado formal e o do manuscrito. <a href="https://github.com/mgaldino/agents-workflow/blob/main/skills/game-theory-audit/SKILL.md"><code>game-theory-audit</code></a> e <a href="https://github.com/mgaldino/agents-workflow/blob/main/skills/formal-model-presentation/SKILL.md"><code>formal-model-presentation</code></a>.</p>
+</section>
+
+<section class="section-block" aria-labelledby="course-sites">
+  <h2 id="course-sites">Sites de disciplinas</h2>
+  <p>Uso o programa vigente da disciplina para montar um site com um mapa navegável de aulas e tópicos. O mapa mostra quais conceitos serão retomados e leva aos detalhes, às leituras e às atividades práticas. O modelo segue o desenho da FLS 6589. <a href="https://github.com/mgaldino/agents-workflow/blob/main/skills/site-programa-curso/SKILL.md"><code>site-programa-curso</code></a>.</p>
 </section>
 
 <section aria-labelledby="examples">
