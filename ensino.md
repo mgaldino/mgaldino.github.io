@@ -38,6 +38,15 @@ description: Disciplinas ministradas por Manoel Galdino no Departamento de Ciên
   <h2 id="pos-graduacao">Pós-Graduação</h2>
 
   <div class="paper-list">
+    <article class="paper-card" id="fls6589" aria-labelledby="fls6589-title">
+      <h3 id="fls6589-title">FLS6589 — Modelos Formais de Economia Política Doméstica e Internacional</h3>
+      <p class="paper-meta">Oferta prevista para o 1º semestre de 2027</p>
+      <p>Mapa das aulas, exercícios interativos e revisão de probabilidade.</p>
+      <div class="actions-row">
+        <a class="btn btn-solid" href="{{ '/ensino/fls6589/' | relative_url }}">Abrir o site do curso</a>
+      </div>
+    </article>
+
     <article class="paper-card">
       <h3>FLS5028 — Métodos Quantitativos e Técnicas em Ciência Política I</h3>
       <p class="paper-meta">1º semestre de 2026</p>

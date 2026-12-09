@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Percurso da FLS 6589, disciplina de pós-graduação em modelos formais de economia política doméstica e internacional na USP.">
+  <title>Economia Política · FLS 6589</title>
+  <link rel="icon" href="assets/icone.png" type="image/png">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="curso.js" defer></script>
+  <script src="topicos.js" defer></script>
+  <script src="pratica.js" defer></script>
+  <script src="exercicios-livros.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Economia Política</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#percurso" data-nav="percurso" aria-current="location">Percurso</a>
+        <a href="#pratica" data-nav="pratica">Prática</a>
+        <a href="#avaliacao" data-nav="avaliacao">Avaliação</a>
+      </nav>
+      <button class="theme-button" id="theme-button" type="button" aria-label="Ativar tema escuro" title="Ativar tema escuro"><span class="theme-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div id="home">
+      <section id="inicio" class="hero shell" aria-labelledby="home-title">
+        <p class="eyebrow">FLS 6589 <span class="eyebrow-divider" aria-hidden="true"></span> Pós-graduação · USP</p>
+        <h1 id="home-title">Modelos formais de economia política</h1>
+        <p class="hero-deck">Estude eleições, coalizões e acordos internacionais com teoria dos jogos. A matemática é introduzida ao longo do curso.</p>
+        <div class="actions">
+          <a class="button primary" href="#aula-01">Começar pela aula 1</a>
+          <a class="button outline" href="#percurso">Ver o mapa das aulas</a>
+        </div>
+        <p class="course-meta">Manoel Galdino · Oferta prevista para o 1º semestre de 2027 · 8 créditos</p>
+      </section>
+
+      <div class="shell">
+        <section id="percurso" class="route-section" aria-labelledby="map-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="map-title">Mapa das aulas</h2>
+              <p>13 encontros · Terças, 14h–18h · <time datetime="2027-03-16">16/03</time> a <time datetime="2027-06-15">15/06</time> · Pausa em <time datetime="2027-03-23" title="Semana Santa">23/03</time></p>
+            </div>
+            <div class="progress-summary" id="lesson-progress"></div>
+          </div>
+          <p class="map-note" id="map-note" aria-live="polite">Passe o cursor ou use Tab em um tópico para ver suas conexões.</p>
+          <div class="course-map" id="course-map">
+            <canvas id="map-lines" aria-hidden="true"></canvas>
+            <div class="map-grid" id="map-grid"></div>
+          </div>
+          <noscript><p>Ative o JavaScript para navegar pelas aulas e testar os exercícios. O <a href="assets/programa-fls6589.pdf">programa em PDF</a> pode ser consultado diretamente.</p></noscript>
+        </section>
+      </div>
+    </div>
+
+    <div class="shell inner-page" id="page" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><p class="footer-title">Modelos Formais de Economia Política Doméstica e Internacional</p><p>DCP · FFLCH · Universidade de São Paulo</p></div>
+      <a class="line-link" href="assets/programa-fls6589.pdf">Programa em PDF <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+
+  <template id="bayes-guide">
+    <div class="review-prose">
+      <p>A inferência bayesiana combina a crença inicial sobre um tipo com a informação trazida por um sinal. Nos jogos de sinalização, o sinal pode ser uma ação escolhida por outro jogador.</p>
+      <dl class="bayes-terms">
+        <div><dt>A priori</dt><dd><var>P(H)</var> é a probabilidade do tipo H antes do sinal.</dd></div>
+        <div><dt>Sinal dado o tipo</dt><dd><var>P(s | H)</var> é a chance de observar o sinal <var>s</var> se o tipo for H. Esta é a verossimilhança do sinal sob H.</dd></div>
+        <div><dt>A posteriori</dt><dd><var>P(H | s)</var> é a probabilidade do tipo H depois de observar <var>s</var>.</dd></div>
+      </dl>
+      <p>Com dois tipos possíveis, H e L, o sinal pode vir de qualquer um deles. Para achar <var>P(s)</var>, some a probabilidade conjunta de H com <var>s</var> e a de L com <var>s</var>.</p>
+      <div class="bayes-formula">
+        <p><var>P(s)</var> = <span><var>P(H) × P(s | H)</var></span> + <span><var>P(L) × P(s | L)</var></span></p>
+        <p><var>P(H | s)</var> = <span><var>[P(H) × P(s | H)] / P(s)</var></span></p>
+      </div>
+      <p>Se <var>P(s)</var> for zero no modelo, a fórmula não determina um posterior. Isso ocorre, por exemplo, quando nenhum tipo usa aquele sinal no perfil de estratégias que estamos analisando.</p>
+
+      <h3>Exemplo resolvido com dois sinais</h3>
+      <p>Imagine 100 candidaturas, das quais 30 têm apoio amplo (H) e 70 têm apoio restrito (L). Uma sondagem favorável <var>s</var> aparece para 80% das candidaturas H e 20% das L. Entre as candidaturas com essa sondagem, um endosso <var>t</var> aparece para três quartos das H e metade das L.</p>
+      <table class="exercise-matrix bayes-table">
+        <caption>Candidaturas em cada etapa</caption>
+        <thead><tr><th scope="col">Tipo</th><th scope="col">Total</th><th scope="col">Com <var>s</var></th><th scope="col">Com <var>s</var> e <var>t</var></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">H</th><td>30</td><td>24</td><td>18</td></tr>
+          <tr><th scope="row">L</th><td>70</td><td>14</td><td>7</td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li><strong>Depois da sondagem.</strong> Entre as 38 candidaturas com <var>s</var>, 24 são do tipo H. O posterior é 24/38, cerca de 63,2%.</li>
+        <li><strong>Depois do endosso.</strong> Use a crença posterior à sondagem como ponto de partida. Entre as 25 candidaturas com os dois sinais, 18 são do tipo H. O novo posterior é 18/25, ou 72%.</li>
+      </ol>
+      <p class="review-reference">Leituras de apoio em <a href="https://press.princeton.edu/books/hardcover/9780691129082/game-theory">Tadelis (2013), seção 12.1.2</a> e <a href="https://mgaldino.github.io/Teoria-dos-Jogos/jogos-bayesianos.html">Galdino, capítulo 11</a>.</p>
+    </div>
+  </template>
+</body>
+</html>
